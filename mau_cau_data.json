@@ -1,0 +1,72 @@
+[
+  {
+    "hanzi": "你们排好队，一个个进，出示护照,签证",
+    "pinyin": "Nǐmen pái hǎo duì, yígè gè jìn, chūshì hùzhào, qiānzhèng",
+    "viet": "Các bạn xếp hàng, từng người vào xuất trình hộ chiếu, thị thực",
+    "vocab": []
+  },
+  {
+    "hanzi": "签证过期了. 你不能进去",
+    "pinyin": "qiānzhèng guòqī le. Nǐ bù néng jìnqù",
+    "viet": "Thị thực đã hết hạn. Bạn không thể vào",
+    "vocab": []
+  },
+  {
+    "hanzi": "请检查我的护照。",
+    "pinyin": "Qǐng jiǎnchá wǒ de hùzhào.",
+    "viet": "Làm ơn kiểm tra hộ chiếu của tôi.",
+    "vocab": [
+      {
+        "hanzi": "检查",
+        "pinyin": "jiǎnchá",
+        "viet": "kiểm tra"
+      },
+      {
+        "hanzi": "护照",
+        "pinyin": "hùzhào",
+        "viet": "hộ chiếu"
+      }
+    ]
+  },
+  {
+    "hanzi": "出示你的护照和签证。",
+    "pinyin": "chūshì nǐ de hùzhào hé qiānzhèng.",
+    "viet": "Vui lòng xuất trình hộ chiếu và visa của quý khách.",
+    "vocab": [
+      {
+        "hanzi": "出示",
+        "pinyin": "chūshì",
+        "viet": "xuất trình"
+      },
+      {
+        "hanzi": "签证",
+        "pinyin": "qiānzhèng",
+        "viet": "visa"
+      }
+    ]
+  },
+  {
+    "hanzi": "这里不能拍照。",
+    "pinyin": "Zhèlǐ bù néng pāizhào.",
+    "viet": "Ở đây không được chụp ảnh.",
+    "vocab": [
+      {
+        "hanzi": "拍照",
+        "pinyin": "pāizhào",
+        "viet": "chụp ảnh"
+      }
+    ]
+  },
+  {
+    "hanzi": "洗手间在那边。",
+    "pinyin": "Xǐshǒujiān zài nà biān.",
+    "viet": "Nhà vệ sinh ở phía bên kia.",
+    "vocab": [
+      {
+        "hanzi": "洗手间",
+        "pinyin": "xǐshǒujiān",
+        "viet": "nhà vệ sinh"
+      }
+    ]
+  }
+]

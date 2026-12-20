@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mẫu câu tiếng Trung (mau_cau)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --hanzi: #d32f2f;
+      --pinyin: #0288d1;
+      --viet: #111111;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1976d2;
+      --primary-dark: #1565c0;
+      --success: #2e7d32;
+      --danger: #c62828;
+      --warning: #ed6c02;
+      --vocab: #7b1fa2;
+      --practice: #00796b;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--viet);
+      padding-bottom: 40px;
+    }
+
+    /* Thanh cố định trên cùng */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .top-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+      box-shadow: 0 2px 6px rgba(25, 118, 210, 0.25);
+    }
+
+    .btn-add:active {
+      background: var(--primary-dark);
+      transform: scale(0.98);
+    }
+
+    .btn-file {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-file:active {
+      background: #e2e8f0;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 38px;
+      font-size: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--viet);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+    }
+
+    .dot.linked {
+      background: var(--success);
+    }
+
+    /* Danh sách mẫu câu */
+    .list-container {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Thanh nút trên cùng: Từ vựng + Luyện tập bên trái, Phát âm / Sửa / Xoá bên phải */
+    .card-header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+
+    .left-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: auto;
+    }
+
+    .btn-vocab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid #e1bee7;
+      background: #faf5ff;
+      color: var(--vocab);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-vocab:active {
+      transform: scale(0.95);
+      background: #f3e5f5;
+    }
+
+    .btn-practice {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid #b2dfdb;
+      background: #e0f2f1;
+      color: var(--practice);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-practice:active {
+      transform: scale(0.95);
+      background: #b2dfdb;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .btn-edit {
+      color: var(--warning);
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .btn-delete {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .btn-speak-line {
+      color: var(--success);
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+    }
+
+    /* Nội dung 3 dòng của mẫu câu */
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hanzi-row {
+      font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', cursive, serif;
+      font-size: 31px;
+      color: var(--hanzi);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .pinyin-row {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--pinyin);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .viet-row {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--viet);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Danh sách từ vựng bên dưới mẫu câu: 3 cột + nút sửa bên phải */
+    .vocab-list {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vocab-item {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .vocab-hanzi-btn {
+      font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', cursive, serif;
+      font-size: 24px;
+      color: var(--hanzi);
+      background: #fff;
+      border: 1px solid #ffcdd2;
+      border-radius: 8px;
+      padding: 3px 9px;
+      cursor: pointer;
+      line-height: 1.15;
+      white-space: nowrap;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .vocab-hanzi-btn:active {
+      background: #ffebee;
+      transform: scale(0.95);
+    }
+
+    .vocab-pinyin {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--pinyin);
+      word-break: break-word;
+    }
+
+    .vocab-viet {
+      font-size: 15.5px;
+      color: var(--viet);
+      word-break: break-word;
+    }
+
+    .vocab-edit-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      color: var(--warning);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .vocab-edit-btn:active {
+      transform: scale(0.92);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Modal chung */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: popIn 0.16s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-title {
+      margin: 0 0 16px 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .label-hanzi { color: var(--hanzi); }
+    .label-pinyin { color: var(--pinyin); }
+    .label-viet { color: var(--viet); }
+
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 17px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-control.input-hanzi {
+      font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', cursive, serif;
+      font-size: 26px;
+      color: var(--hanzi);
+    }
+
+    .form-control.input-pinyin {
+      color: var(--pinyin);
+    }
+
+    .form-control.input-viet {
+      color: var(--viet);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-outline {
+      padding: 12px;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      background: #fef2f2;
+      color: var(--danger);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Modal Luyện tập phát âm */
+    .practice-hanzi-box {
+      font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', cursive, serif;
+      font-size: 40px;
+      line-height: 1.45;
+      color: var(--hanzi);
+      background: #fffafa;
+      border: 1px solid #fecdd3;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .practice-char.matched {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .practice-pinyin {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--pinyin);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .practice-score-bar {
+      margin-top: 14px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .practice-score-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .practice-score-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .practice-recognized {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      min-height: 38px;
+    }
+
+    .practice-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-record {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--practice);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-record.recording {
+      background: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
+    }
+
+    .btn-listen-sample {
+      padding: 13px 14px;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      background: #f0fdf4;
+      color: var(--success);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .practice-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Quản lý file JSON */
+    .file-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .file-action-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .file-action-btn:active {
+      background: #e2e8f0;
+    }
+
+    .file-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 12px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Toast thông báo */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 300;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh cố định trên cùng -->
+  <header class="top-bar">
+    <div class="top-row">
+      <button class="btn-add" id="btnOpenAdd" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Thêm mới
+      </button>
+      <button class="btn-file" id="btnOpenFile" type="button" title="Quản lý file mau_cau_data.json">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+        JSON
+      </button>
+    </div>
+
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Tìm theo nghĩa tiếng Việt..." autocomplete="off" />
+      <button class="btn-clear-search" id="btnClearSearch" type="button" aria-label="Xoá tìm kiếm">×</button>
+    </div>
+
+    <div class="status-strip">
+      <span id="countLabel">0 mẫu câu</span>
+      <span class="status-badge">
+        <span class="dot" id="fileDot"></span>
+        <span id="fileStatusText">Tự lưu bộ nhớ máy</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Danh sách mẫu câu -->
+  <main class="list-container" id="listContainer"></main>
+
+  <!-- Modal Thêm / Sửa mẫu câu -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span id="formModalTitle">Thêm mẫu câu mới</span>
+        <button class="modal-close" id="btnCloseForm" type="button">&times;</button>
+      </div>
+      <form id="phraseForm">
+        <input type="hidden" id="editIndex" value="-1" />
+        <div class="form-group">
+          <label class="label-hanzi" for="inputHanzi">1. Tiếng Hán</label>
+          <input type="text" id="inputHanzi" class="form-control input-hanzi" placeholder="VD: 请出示护照。" required />
+        </div>
+        <div class="form-group">
+          <label class="label-pinyin" for="inputPinyin">2. Pinyin</label>
+          <input type="text" id="inputPinyin" class="form-control input-pinyin" placeholder="VD: Qǐng chūshì hùzhào." required />
+        </div>
+        <div class="form-group">
+          <label class="label-viet" for="inputViet">3. Tiếng Việt</label>
+          <input type="text" id="inputViet" class="form-control input-viet" placeholder="VD: Vui lòng xuất trình hộ chiếu." required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btnCancelForm">Huỷ</button>
+          <button type="submit" class="btn-primary">Lưu lại</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa từ vựng -->
+  <div class="modal-backdrop" id="vocabModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span id="vocabModalTitle">Thêm từ vựng</span>
+        <button class="modal-close" id="btnCloseVocab" type="button">&times;</button>
+      </div>
+      <form id="vocabForm">
+        <input type="hidden" id="vocabPhraseIndex" value="-1" />
+        <input type="hidden" id="vocabItemIndex" value="-1" />
+        <div class="form-group">
+          <label class="label-hanzi" for="inputVocabHanzi">1. Chữ Hán</label>
+          <input type="text" id="inputVocabHanzi" class="form-control input-hanzi" placeholder="VD: 护照" required />
+        </div>
+        <div class="form-group">
+          <label class="label-pinyin" for="inputVocabPinyin">2. Pinyin</label>
+          <input type="text" id="inputVocabPinyin" class="form-control input-pinyin" placeholder="VD: hùzhào" required />
+        </div>
+        <div class="form-group">
+          <label class="label-viet" for="inputVocabViet">3. Tiếng Việt</label>
+          <input type="text" id="inputVocabViet" class="form-control input-viet" placeholder="VD: hộ chiếu" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-danger-outline" id="btnDeleteVocab" style="display: none;">Xoá</button>
+          <button type="button" class="btn-secondary" id="btnCancelVocab">Huỷ</button>
+          <button type="submit" class="btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Luyện tập phát âm -->
+  <div class="modal-backdrop" id="practiceModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>Luyện tập phát âm</span>
+        <button class="modal-close" id="btnClosePractice" type="button">&times;</button>
+      </div>
+
+      <div class="practice-hanzi-box" id="practiceHanziBox"></div>
+      <div class="practice-pinyin" id="practicePinyin"></div>
+
+      <div class="practice-score-bar">
+        <div>
+          <div class="practice-score-text" id="practicePercent">Đạt: 0%</div>
+          <div class="practice-score-sub" id="practiceDetail">Chưa chấm điểm</div>
+        </div>
+        <span id="practiceBadge" style="font-size:13px;font-weight:700;color:#64748b;">—</span>
+      </div>
+
+      <div class="practice-recognized" id="practiceRecognized">Nhận diện: (chưa đọc)</div>
+
+      <div class="practice-controls">
+        <button type="button" class="btn-record" id="btnRecordPractice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          <span id="recordBtnText">Bắt đầu đọc</span>
+        </button>
+        <button type="button" class="btn-listen-sample" id="btnListenSample" title="Nghe mẫu 1x">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          1x
+        </button>
+      </div>
+
+      <div class="practice-note">
+        Dùng nhận diện giọng nói tiếng Trung (zh-CN) của trình duyệt. Khi tổng độ khớp &gt; 50%, các chữ Hán khớp được tô màu xanh lá.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Quản lý file mau_cau_data.json -->
+  <div class="modal-backdrop" id="fileModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>Dữ liệu mau_cau_data.json</span>
+        <button class="modal-close" id="btnCloseFile" type="button">&times;</button>
+      </div>
+      <div class="file-action-list">
+        <button class="file-action-btn" id="btnLinkFile" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          Gắn file mau_cau_data.json (tự lưu trực tiếp)
+        </button>
+        <button class="file-action-btn" id="btnExportJson" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Tải xuống file mau_cau_data.json
+        </button>
+        <button class="file-action-btn" id="btnImportJson" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ed6c02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Nhập dữ liệu từ file JSON
+        </button>
+        <input type="file" id="hiddenFileInput" accept=".json,application/json" style="display: none;" />
+      </div>
+      <div class="file-note">
+        Mọi thay đổi (mẫu câu và từ vựng) đều được lưu ngay vào bộ nhớ trình duyệt (localStorage). Nếu trình duyệt hỗ trợ File System Access API, hãy bấm <b>Gắn file</b> để ghi trực tiếp vào <b>mau_cau_data.json</b> ngay khi cập nhật.
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'mau_cau_data_v1';
+    const DEFAULT_DATA = [
+      {
+        hanzi: '请检查我的护照。',
+        pinyin: 'Qǐng jiǎnchá wǒ de hùzhào.',
+        viet: 'Làm ơn kiểm tra hộ chiếu của tôi.',
+        vocab: [
+          { hanzi: '检查', pinyin: 'jiǎnchá', viet: 'kiểm tra' },
+          { hanzi: '护照', pinyin: 'hùzhào', viet: 'hộ chiếu' }
+        ]
+      },
+      {
+        hanzi: '请出示您的护照和签证。',
+        pinyin: 'Qǐng chūshì nín de hùzhào hé qiānzhèng.',
+        viet: 'Vui lòng xuất trình hộ chiếu và visa của quý khách.',
+        vocab: [
+          { hanzi: '出示', pinyin: 'chūshì', viet: 'xuất trình' },
+          { hanzi: '签证', pinyin: 'qiānzhèng', viet: 'visa' }
+        ]
+      },
+      {
+        hanzi: '这里不能拍照。',
+        pinyin: 'Zhèlǐ bù néng pāizhào.',
+        viet: 'Ở đây không được chụp ảnh.',
+        vocab: [
+          { hanzi: '拍照', pinyin: 'pāizhào', viet: 'chụp ảnh' }
+        ]
+      },
+      {
+        hanzi: '洗手间在那边。',
+        pinyin: 'Xǐshǒujiān zài nà biān.',
+        viet: 'Nhà vệ sinh ở phía bên kia.',
+        vocab: [
+          { hanzi: '洗手间', pinyin: 'xǐshǒujiān', viet: 'nhà vệ sinh' }
+        ]
+      }
+    ];
+
+    let phrases = [];
+    let fileHandle = null;
+
+    // Trạng thái luyện tập phát âm
+    let currentPracticeIdx = -1;
+    let recognition = null;
+    let isRecording = false;
+    let lastMatchedFlags = [];
+
+    // DOM elements
+    const listContainer = document.getElementById('listContainer');
+    const searchInput = document.getElementById('searchInput');
+    const btnClearSearch = document.getElementById('btnClearSearch');
+    const countLabel = document.getElementById('countLabel');
+    const fileDot = document.getElementById('fileDot');
+    const fileStatusText = document.getElementById('fileStatusText');
+
+    const formModal = document.getElementById('formModal');
+    const formModalTitle = document.getElementById('formModalTitle');
+    const phraseForm = document.getElementById('phraseForm');
+    const editIndexInput = document.getElementById('editIndex');
+    const inputHanzi = document.getElementById('inputHanzi');
+    const inputPinyin = document.getElementById('inputPinyin');
+    const inputViet = document.getElementById('inputViet');
+
+    const vocabModal = document.getElementById('vocabModal');
+    const vocabModalTitle = document.getElementById('vocabModalTitle');
+    const vocabForm = document.getElementById('vocabForm');
+    const vocabPhraseIndex = document.getElementById('vocabPhraseIndex');
+    const vocabItemIndex = document.getElementById('vocabItemIndex');
+    const inputVocabHanzi = document.getElementById('inputVocabHanzi');
+    const inputVocabPinyin = document.getElementById('inputVocabPinyin');
+    const inputVocabViet = document.getElementById('inputVocabViet');
+    const btnDeleteVocab = document.getElementById('btnDeleteVocab');
+
+    const practiceModal = document.getElementById('practiceModal');
+    const practiceHanziBox = document.getElementById('practiceHanziBox');
+    const practicePinyin = document.getElementById('practicePinyin');
+    const practicePercent = document.getElementById('practicePercent');
+    const practiceDetail = document.getElementById('practiceDetail');
+    const practiceBadge = document.getElementById('practiceBadge');
+    const practiceRecognized = document.getElementById('practiceRecognized');
+    const btnRecordPractice = document.getElementById('btnRecordPractice');
+    const recordBtnText = document.getElementById('recordBtnText');
+    const btnListenSample = document.getElementById('btnListenSample');
+
+    const fileModal = document.getElementById('fileModal');
+    const hiddenFileInput = document.getElementById('hiddenFileInput');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function removeVietnameseTones(str) {
+      return (str || '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function speakChinese(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ phát âm');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-CN';
+      utter.rate = rate;
+      utter.pitch = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function isHanziChar(ch) {
+      return /[一-鿿]/.test(ch);
+    }
+
+    async function saveData(showMsg = true) {
+      const jsonStr = JSON.stringify(phrases, null, 2);
+      try {
+        localStorage.setItem(STORAGE_KEY, jsonStr);
+      } catch (e) {
+        console.error(e);
+      }
+
+      if (fileHandle) {
+        try {
+          const writable = await fileHandle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          if (showMsg) showToast('Đã lưu vào mau_cau_data.json');
+          return;
+        } catch (err) {
+          console.error('Lỗi ghi file:', err);
+          fileHandle = null;
+          updateFileStatus();
+          if (showMsg) showToast('Mất quyền file, đã lưu bộ nhớ máy');
+          return;
+        }
+      }
+      if (showMsg) showToast('Đã lưu dữ liệu');
+    }
+
+    function normalizePhrase(item) {
+      return {
+        hanzi: item.hanzi || '',
+        pinyin: item.pinyin || '',
+        viet: item.viet || '',
+        vocab: Array.isArray(item.vocab) ? item.vocab : []
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            phrases = parsed.map(normalizePhrase);
+            return;
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      phrases = DEFAULT_DATA.map(normalizePhrase);
+    }
+
+    function updateFileStatus() {
+      if (fileHandle) {
+        fileDot.classList.add('linked');
+        fileStatusText.textContent = 'Đã gắn mau_cau_data.json';
+      } else {
+        fileDot.classList.remove('linked');
+        fileStatusText.textContent = 'Tự lưu bộ nhớ máy';
+      }
+    }
+
+    function renderList() {
+      const query = searchInput.value.trim();
+      const normQuery = removeVietnameseTones(query);
+      btnClearSearch.style.display = query ? 'block' : 'none';
+
+      const filtered = phrases
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (!normQuery) return true;
+          return removeVietnameseTones(item.viet).includes(normQuery);
+        });
+
+      countLabel.textContent = query
+        ? `Tìm thấy ${filtered.length}/${phrases.length} mẫu câu`
+        : `${phrases.length} mẫu câu`;
+
+      listContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = query
+          ? 'Không tìm thấy mẫu câu phù hợp.'
+          : 'Chưa có mẫu câu nào. Bấm "Thêm mới" để bắt đầu.';
+        listContainer.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(({ item, idx }) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const cardHeader = document.createElement('div');
+        cardHeader.className = 'card-header';
+
+        const leftActions = document.createElement('div');
+        leftActions.className = 'left-actions';
+
+        const vocabBtn = document.createElement('button');
+        vocabBtn.type = 'button';
+        vocabBtn.className = 'btn-vocab';
+        vocabBtn.title = 'Thêm từ vựng cho mẫu câu này';
+        vocabBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Từ vựng';
+        vocabBtn.addEventListener('click', () => openAddVocabModal(idx));
+
+        const practiceBtn = document.createElement('button');
+        practiceBtn.type = 'button';
+        practiceBtn.className = 'btn-practice';
+        practiceBtn.title = 'Luyện tập phát âm mẫu câu này';
+        practiceBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg> Luyện tập';
+        practiceBtn.addEventListener('click', () => openPracticeModal(idx));
+
+        leftActions.appendChild(vocabBtn);
+        leftActions.appendChild(practiceBtn);
+
+        const speakLineBtn = document.createElement('button');
+        speakLineBtn.type = 'button';
+        speakLineBtn.className = 'icon-btn btn-speak-line';
+        speakLineBtn.title = 'Phát âm cả dòng (1x)';
+        speakLineBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+        speakLineBtn.addEventListener('click', () => speakChinese(item.hanzi, 1.0));
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'icon-btn btn-edit';
+        editBtn.title = 'Sửa mẫu câu';
+        editBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+        editBtn.addEventListener('click', () => openEditModal(idx));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'icon-btn btn-delete';
+        delBtn.title = 'Xoá mẫu câu';
+        delBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
+        delBtn.addEventListener('click', () => deletePhrase(idx));
+
+        cardHeader.appendChild(leftActions);
+        cardHeader.appendChild(speakLineBtn);
+        cardHeader.appendChild(editBtn);
+        cardHeader.appendChild(delBtn);
+
+        const contentCol = document.createElement('div');
+        contentCol.className = 'content-col';
+
+        const hanziRow = document.createElement('div');
+        hanziRow.className = 'hanzi-row';
+        hanziRow.textContent = item.hanzi || '';
+
+        const pinyinRow = document.createElement('div');
+        pinyinRow.className = 'pinyin-row';
+        pinyinRow.textContent = item.pinyin || '';
+
+        const vietRow = document.createElement('div');
+        vietRow.className = 'viet-row';
+        vietRow.textContent = item.viet || '';
+
+        contentCol.appendChild(hanziRow);
+        contentCol.appendChild(pinyinRow);
+        contentCol.appendChild(vietRow);
+
+        card.appendChild(cardHeader);
+        card.appendChild(contentCol);
+
+        if (Array.isArray(item.vocab) && item.vocab.length > 0) {
+          const vocabListEl = document.createElement('div');
+          vocabListEl.className = 'vocab-list';
+
+          item.vocab.forEach((v, vIdx) => {
+            const vRow = document.createElement('div');
+            vRow.className = 'vocab-item';
+
+            const vHanziBtn = document.createElement('button');
+            vHanziBtn.type = 'button';
+            vHanziBtn.className = 'vocab-hanzi-btn';
+            vHanziBtn.textContent = v.hanzi || '';
+            vHanziBtn.title = 'Bấm để phát âm';
+            vHanziBtn.addEventListener('click', () => speakChinese(v.hanzi || '', 1.0));
+
+            const vPinyin = document.createElement('div');
+            vPinyin.className = 'vocab-pinyin';
+            vPinyin.textContent = v.pinyin || '';
+
+            const vViet = document.createElement('div');
+            vViet.className = 'vocab-viet';
+            vViet.textContent = v.viet || '';
+
+            const vEditBtn = document.createElement('button');
+            vEditBtn.type = 'button';
+            vEditBtn.className = 'vocab-edit-btn';
+            vEditBtn.title = 'Sửa từ vựng';
+            vEditBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+            vEditBtn.addEventListener('click', () => openEditVocabModal(idx, vIdx));
+
+            vRow.appendChild(vHanziBtn);
+            vRow.appendChild(vPinyin);
+            vRow.appendChild(vViet);
+            vRow.appendChild(vEditBtn);
+            vocabListEl.appendChild(vRow);
+          });
+
+          card.appendChild(vocabListEl);
+        }
+
+        listContainer.appendChild(card);
+      });
+    }
+
+    // Luyện tập phát âm & chấm điểm
+    function renderPracticeHanzi(targetText, matchedFlags = []) {
+      const chars = Array.from(targetText || '');
+      practiceHanziBox.innerHTML = '';
+      chars.forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.className = 'practice-char' + (matchedFlags[i] ? ' matched' : '');
+        span.textContent = ch;
+        practiceHanziBox.appendChild(span);
+      });
+    }
+
+    function openPracticeModal(idx) {
+      stopRecognition();
+      const item = phrases[idx];
+      if (!item) return;
+      currentPracticeIdx = idx;
+      lastMatchedFlags = [];
+      renderPracticeHanzi(item.hanzi, []);
+      practicePinyin.textContent = item.pinyin || '';
+      practicePercent.textContent = 'Đạt: 0%';
+      practiceDetail.textContent = 'Chưa chấm điểm';
+      practiceBadge.textContent = '—';
+      practiceBadge.style.color = '#64748b';
+      practiceRecognized.textContent = 'Nhận diện: (chưa đọc)';
+      practiceModal.classList.add('open');
+    }
+
+    function stopRecognition() {
+      isRecording = false;
+      btnRecordPractice.classList.remove('recording');
+      recordBtnText.textContent = 'Bắt đầu đọc';
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {}
+        recognition = null;
+      }
+    }
+
+    function closePracticeModal() {
+      stopRecognition();
+      window.speechSynthesis.cancel();
+      practiceModal.classList.remove('open');
+    }
+
+    function scorePronunciation(targetText, spokenText) {
+      const chars = Array.from(targetText || '');
+      const hanziIndices = [];
+      chars.forEach((ch, i) => {
+        if (isHanziChar(ch)) hanziIndices.push(i);
+      });
+
+      const spokenHanzi = Array.from(spokenText || '').filter(isHanziChar);
+      const pool = [...spokenHanzi];
+
+      const flags = chars.map(() => false);
+      let matchedCount = 0;
+
+      // Ưu tiên khớp đúng vị trí trước
+      hanziIndices.forEach((idx) => {
+        const targetCh = chars[idx];
+        const posInPool = pool.indexOf(targetCh);
+        if (posInPool !== -1) {
+          flags[idx] = true;
+          matchedCount += 1;
+          pool.splice(posInPool, 1);
+        }
+      });
+
+      const totalHanzi = hanziIndices.length || 1;
+      const ratio = matchedCount / totalHanzi;
+      const percent = Math.round(ratio * 100);
+      const passedOver50 = ratio > 0.5;
+
+      // Chỉ tô màu xanh lá chữ Hán khi tổng độ khớp > 50%
+      const displayFlags = passedOver50 ? flags : chars.map(() => false);
+
+      return {
+        percent,
+        matchedCount,
+        totalHanzi: hanziIndices.length,
+        passedOver50,
+        displayFlags
+      };
+    }
+
+    function startRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Trình duyệt không hỗ trợ nhận diện giọng nói');
+        return;
+      }
+      const item = phrases[currentPracticeIdx];
+      if (!item) return;
+
+      window.speechSynthesis.cancel();
+      recognition = new SpeechRec();
+      recognition.lang = 'zh-CN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      isRecording = true;
+      btnRecordPractice.classList.add('recording');
+      recordBtnText.textContent = 'Đang nghe... (bấm dừng)';
+
+      recognition.onresult = (event) => {
+        const transcript = (event.results[0] && event.results[0][0] && event.results[0][0].transcript) || '';
+        practiceRecognized.textContent = `Nhận diện: ${transcript || '(không rõ)'}`;
+
+        const result = scorePronunciation(item.hanzi, transcript);
+        lastMatchedFlags = result.displayFlags;
+        renderPracticeHanzi(item.hanzi, result.displayFlags);
+
+        practicePercent.textContent = `Đạt: ${result.percent}%`;
+        practiceDetail.textContent = `Khớp ${result.matchedCount}/${result.totalHanzi} chữ Hán`;
+
+        if (result.passedOver50) {
+          practiceBadge.textContent = 'ĐẠT (>50%)';
+          practiceBadge.style.color = '#2e7d32';
+        } else {
+          practiceBadge.textContent = 'CHƯA ĐẠT';
+          practiceBadge.style.color = '#c62828';
+        }
+      };
+
+      recognition.onerror = (event) => {
+        showToast('Lỗi nhận diện: ' + (event.error || 'micro'));
+        stopRecognition();
+      };
+
+      recognition.onend = () => {
+        stopRecognition();
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        showToast('Không thể bật micro');
+        stopRecognition();
+      }
+    }
+
+    btnRecordPractice.addEventListener('click', () => {
+      if (isRecording) {
+        stopRecognition();
+      } else {
+        startRecognition();
+      }
+    });
+
+    btnListenSample.addEventListener('click', () => {
+      const item = phrases[currentPracticeIdx];
+      if (item && item.hanzi) speakChinese(item.hanzi, 1.0);
+    });
+
+    // Thêm / Sửa / Xoá mẫu câu
+    function openAddModal() {
+      formModalTitle.textContent = 'Thêm mẫu câu mới';
+      editIndexInput.value = '-1';
+      inputHanzi.value = '';
+      inputPinyin.value = '';
+      inputViet.value = '';
+      formModal.classList.add('open');
+      setTimeout(() => inputHanzi.focus(), 100);
+    }
+
+    function openEditModal(idx) {
+      const item = phrases[idx];
+      if (!item) return;
+      formModalTitle.textContent = 'Sửa mẫu câu';
+      editIndexInput.value = String(idx);
+      inputHanzi.value = item.hanzi;
+      inputPinyin.value = item.pinyin;
+      inputViet.value = item.viet;
+      formModal.classList.add('open');
+      setTimeout(() => inputHanzi.focus(), 100);
+    }
+
+    function closeFormModal() {
+      formModal.classList.remove('open');
+    }
+
+    async function deletePhrase(idx) {
+      const item = phrases[idx];
+      if (!item) return;
+      if (confirm(`Xoá mẫu câu này?
+${item.hanzi}
+${item.viet}`)) {
+        phrases.splice(idx, 1);
+        renderList();
+        await saveData(true);
+      }
+    }
+
+    phraseForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const hanzi = inputHanzi.value.trim();
+      const pinyin = inputPinyin.value.trim();
+      const viet = inputViet.value.trim();
+      if (!hanzi || !pinyin || !viet) return;
+
+      const idx = parseInt(editIndexInput.value, 10);
+      if (idx >= 0 && idx < phrases.length) {
+        phrases[idx] = {
+          hanzi,
+          pinyin,
+          viet,
+          vocab: Array.isArray(phrases[idx].vocab) ? phrases[idx].vocab : []
+        };
+      } else {
+        phrases.unshift({ hanzi, pinyin, viet, vocab: [] });
+      }
+      closeFormModal();
+      renderList();
+      await saveData(true);
+    });
+
+    // Thêm / Sửa / Xoá từ vựng
+    function openAddVocabModal(pIdx) {
+      vocabModalTitle.textContent = 'Thêm từ vựng';
+      vocabPhraseIndex.value = String(pIdx);
+      vocabItemIndex.value = '-1';
+      inputVocabHanzi.value = '';
+      inputVocabPinyin.value = '';
+      inputVocabViet.value = '';
+      btnDeleteVocab.style.display = 'none';
+      vocabModal.classList.add('open');
+      setTimeout(() => inputVocabHanzi.focus(), 100);
+    }
+
+    function openEditVocabModal(pIdx, vIdx) {
+      const phrase = phrases[pIdx];
+      if (!phrase || !phrase.vocab || !phrase.vocab[vIdx]) return;
+      const v = phrase.vocab[vIdx];
+      vocabModalTitle.textContent = 'Sửa từ vựng';
+      vocabPhraseIndex.value = String(pIdx);
+      vocabItemIndex.value = String(vIdx);
+      inputVocabHanzi.value = v.hanzi || '';
+      inputVocabPinyin.value = v.pinyin || '';
+      inputVocabViet.value = v.viet || '';
+      btnDeleteVocab.style.display = 'inline-block';
+      vocabModal.classList.add('open');
+      setTimeout(() => inputVocabHanzi.focus(), 100);
+    }
+
+    function closeVocabModal() {
+      vocabModal.classList.remove('open');
+    }
+
+    vocabForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pIdx = parseInt(vocabPhraseIndex.value, 10);
+      const vIdx = parseInt(vocabItemIndex.value, 10);
+      const hanzi = inputVocabHanzi.value.trim();
+      const pinyin = inputVocabPinyin.value.trim();
+      const viet = inputVocabViet.value.trim();
+      if (pIdx < 0 || pIdx >= phrases.length || !hanzi || !pinyin || !viet) return;
+
+      if (!Array.isArray(phrases[pIdx].vocab)) {
+        phrases[pIdx].vocab = [];
+      }
+      if (vIdx >= 0 && vIdx < phrases[pIdx].vocab.length) {
+        phrases[pIdx].vocab[vIdx] = { hanzi, pinyin, viet };
+      } else {
+        phrases[pIdx].vocab.push({ hanzi, pinyin, viet });
+      }
+      closeVocabModal();
+      renderList();
+      await saveData(true);
+    });
+
+    btnDeleteVocab.addEventListener('click', async () => {
+      const pIdx = parseInt(vocabPhraseIndex.value, 10);
+      const vIdx = parseInt(vocabItemIndex.value, 10);
+      if (pIdx >= 0 && pIdx < phrases.length && Array.isArray(phrases[pIdx].vocab) && vIdx >= 0 && vIdx < phrases[pIdx].vocab.length) {
+        const v = phrases[pIdx].vocab[vIdx];
+        if (confirm(`Xoá từ vựng "${v.hanzi}"?`)) {
+          phrases[pIdx].vocab.splice(vIdx, 1);
+          closeVocabModal();
+          renderList();
+          await saveData(true);
+        }
+      }
+    });
+
+    // Tìm kiếm
+    searchInput.addEventListener('input', renderList);
+    btnClearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      renderList();
+      searchInput.focus();
+    });
+
+    // Đóng/mở modal
+    document.getElementById('btnOpenAdd').addEventListener('click', openAddModal);
+    document.getElementById('btnCloseForm').addEventListener('click', closeFormModal);
+    document.getElementById('btnCancelForm').addEventListener('click', closeFormModal);
+    formModal.addEventListener('click', (e) => { if (e.target === formModal) closeFormModal(); });
+
+    document.getElementById('btnCloseVocab').addEventListener('click', closeVocabModal);
+    document.getElementById('btnCancelVocab').addEventListener('click', closeVocabModal);
+    vocabModal.addEventListener('click', (e) => { if (e.target === vocabModal) closeVocabModal(); });
+
+    document.getElementById('btnClosePractice').addEventListener('click', closePracticeModal);
+    practiceModal.addEventListener('click', (e) => { if (e.target === practiceModal) closePracticeModal(); });
+
+    document.getElementById('btnOpenFile').addEventListener('click', () => fileModal.classList.add('open'));
+    document.getElementById('btnCloseFile').addEventListener('click', () => fileModal.classList.remove('open'));
+    fileModal.addEventListener('click', (e) => { if (e.target === fileModal) fileModal.classList.remove('open'); });
+
+    // Gắn file mau_cau_data.json
+    document.getElementById('btnLinkFile').addEventListener('click', async () => {
+      if (!('showSaveFilePicker' in window)) {
+        showToast('Trình duyệt chưa hỗ trợ gắn file trực tiếp');
+        return;
+      }
+      try {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: 'mau_cau_data.json',
+          types: [{ description: 'JSON file', accept: { 'application/json': ['.json'] } }]
+        });
+        updateFileStatus();
+        await saveData(true);
+        fileModal.classList.remove('open');
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          showToast('Không thể gắn file');
+        }
+      }
+    });
+
+    // Tải xuống mau_cau_data.json
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(phrases, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mau_cau_data.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống mau_cau_data.json');
+      fileModal.classList.remove('open');
+    });
+
+    // Nhập file JSON
+    document.getElementById('btnImportJson').addEventListener('click', () => {
+      hiddenFileInput.click();
+    });
+
+    hiddenFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (Array.isArray(data)) {
+          phrases = data
+            .filter(x => x && (x.hanzi || x.pinyin || x.viet))
+            .map(normalizePhrase);
+          renderList();
+          await saveData(false);
+          showToast(`Đã nhập ${phrases.length} mẫu câu`);
+          fileModal.classList.remove('open');
+        } else {
+          showToast('File JSON không đúng định dạng mảng');
+        }
+      } catch (err) {
+        showToast('Không đọc được file JSON');
+      } finally {
+        hiddenFileInput.value = '';
+      }
+    });
+
+    loadData();
+    updateFileStatus();
+    renderList();
+  </script>
+</body>
+</html>
