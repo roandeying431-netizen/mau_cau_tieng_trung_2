@@ -23,6 +23,8 @@
       --warning: #ed6c02;
       --vocab: #7b1fa2;
       --practice: #00796b;
+      --group-color: #4f46e5;
+      --listen-color: #0f766e;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
 
@@ -37,7 +39,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--viet);
-      padding-bottom: 40px;
+      padding-bottom: 56px;
     }
 
     /* Thanh cố định trên cùng */
@@ -45,35 +47,87 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 8px 12px 10px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .util-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 6px;
     }
 
     .top-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .btn-group-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #eef2ff;
+      color: var(--group-color);
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 48%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-group-select span.group-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-listen-loop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: #ccfbf1;
+      color: var(--listen-color);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-listen-loop.active {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
     }
 
     .btn-add {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       background: var(--primary);
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 16px;
+      padding: 10px 12px;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
       flex: 1;
-      box-shadow: 0 2px 6px rgba(25, 118, 210, 0.25);
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(25, 118, 210, 0.22);
     }
 
     .btn-add:active {
@@ -85,20 +139,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       background: #f1f5f9;
       color: #334155;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 14px;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-    }
-
-    .btn-file:active {
-      background: #e2e8f0;
     }
 
     .search-box {
@@ -116,14 +166,13 @@
 
     .search-input {
       width: 100%;
-      padding: 11px 38px 11px 38px;
-      font-size: 16px;
+      padding: 10px 38px 10px 38px;
+      font-size: 15.5px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #f8fafc;
       color: var(--viet);
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
     }
 
     .search-input:focus {
@@ -147,7 +196,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 8px;
+      margin-top: 7px;
       font-size: 12.5px;
       color: var(--muted);
     }
@@ -171,6 +220,39 @@
       background: var(--success);
     }
 
+    /* Banner trạng thái luyện nghe */
+    .listen-banner {
+      display: none;
+      max-width: 720px;
+      margin: 10px auto 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #0f766e;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    }
+
+    .listen-banner.show {
+      display: flex;
+    }
+
+    .listen-stop-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     /* Danh sách mẫu câu */
     .list-container {
       padding: 12px;
@@ -182,6 +264,7 @@
     }
 
     .card {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -190,6 +273,33 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .listen-count-badge {
+      position: absolute;
+      top: -8px;
+      right: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 12px;
+      color: #111111;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      z-index: 2;
+    }
+
+    .listen-count-badge.mastered {
+      color: #16a34a;
+      font-weight: 700;
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .card.listening-active {
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
     }
 
     /* Thanh nút trên cùng: dồn hết 1 hàng gọn gàng */
@@ -227,11 +337,6 @@
       cursor: pointer;
     }
 
-    .btn-vocab:active {
-      transform: scale(0.95);
-      background: #f3e5f5;
-    }
-
     .btn-practice {
       display: inline-flex;
       align-items: center;
@@ -248,11 +353,6 @@
       cursor: pointer;
     }
 
-    .btn-practice:active {
-      transform: scale(0.95);
-      background: #b2dfdb;
-    }
-
     .icon-btn {
       width: 34px;
       height: 34px;
@@ -263,12 +363,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.1s, background 0.15s;
       flex-shrink: 0;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.92);
     }
 
     .btn-edit {
@@ -289,7 +384,6 @@
       background: #f0fdf4;
     }
 
-    /* Nội dung 3 dòng của mẫu câu */
     .content-col {
       display: flex;
       flex-direction: column;
@@ -328,7 +422,11 @@
       word-break: break-word;
     }
 
-    /* Danh sách từ vựng bên dưới mẫu câu: 3 cột + nút sửa bên phải */
+    .viet-row.speaking-viet {
+      color: var(--listen-color);
+      font-weight: 700;
+    }
+
     .vocab-list {
       margin-top: 6px;
       padding-top: 8px;
@@ -349,6 +447,11 @@
       padding: 6px 8px;
     }
 
+    .vocab-item.speaking-vocab {
+      border-color: #0f766e;
+      background: #f0fdfa;
+    }
+
     .vocab-hanzi-btn {
       font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', cursive, serif;
       font-size: 24px;
@@ -360,12 +463,6 @@
       cursor: pointer;
       line-height: 1.15;
       white-space: nowrap;
-      transition: transform 0.1s, background 0.15s;
-    }
-
-    .vocab-hanzi-btn:active {
-      background: #ffebee;
-      transform: scale(0.95);
     }
 
     .vocab-pinyin {
@@ -393,10 +490,6 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-    }
-
-    .vocab-edit-btn:active {
-      transform: scale(0.92);
     }
 
     .empty-state {
@@ -430,22 +523,12 @@
       border-radius: 18px;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-      animation: popIn 0.16s ease-out;
-    }
-
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: scale(0.92);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     .modal-title {
-      margin: 0 0 16px 0;
+      margin: 0 0 14px 0;
       font-size: 19px;
       font-weight: 700;
       color: #0f172a;
@@ -464,15 +547,105 @@
       padding: 0 4px;
     }
 
+    /* Popup nhóm */
+    .btn-add-group-top {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--group-color);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .group-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #f8fafc;
+    }
+
+    .group-row.active {
+      border-color: var(--group-color);
+      background: #eef2ff;
+    }
+
+    .group-mini-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .group-mini-btn.edit {
+      color: var(--warning);
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .group-mini-btn.del {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .group-mini-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .group-select-btn {
+      flex: 1;
+      text-align: left;
+      background: none;
+      border: none;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #0f172a;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .group-count {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .form-group label {
       display: block;
       font-size: 14px;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .label-hanzi { color: var(--hanzi); }
@@ -481,65 +654,56 @@
 
     .form-control {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 17px;
+      font-size: 16.5px;
       outline: none;
       font-family: inherit;
+      background: #fff;
     }
 
     .form-control.input-hanzi {
       font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', cursive, serif;
-      font-size: 26px;
+      font-size: 25px;
       color: var(--hanzi);
     }
 
-    .form-control.input-pinyin {
-      color: var(--pinyin);
-    }
-
-    .form-control.input-viet {
-      color: var(--viet);
-    }
-
-    .form-control:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
-    }
+    .form-control.input-pinyin { color: var(--pinyin); }
+    .form-control.input-viet { color: var(--viet); }
 
     .modal-actions {
       display: flex;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .btn-secondary {
       flex: 1;
-      padding: 12px;
+      padding: 11px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #f8fafc;
       color: #334155;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
     .btn-primary {
       flex: 1;
-      padding: 12px;
+      padding: 11px;
       border: none;
       border-radius: 10px;
       background: var(--primary);
       color: #fff;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
     .btn-danger-outline {
-      padding: 12px;
+      padding: 11px;
       border: 1px solid #fecaca;
       border-radius: 10px;
       background: #fef2f2;
@@ -563,10 +727,7 @@
       word-break: break-word;
     }
 
-    .practice-char.matched {
-      color: var(--success);
-      font-weight: 700;
-    }
+    .practice-char.matched { color: var(--success); font-weight: 700; }
 
     .practice-pinyin {
       font-size: 20px;
@@ -574,7 +735,6 @@
       color: var(--pinyin);
       text-align: center;
       margin-top: 10px;
-      line-height: 1.4;
     }
 
     .practice-score-bar {
@@ -585,19 +745,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
     }
 
-    .practice-score-text {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .practice-score-sub {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .practice-score-text { font-size: 16px; font-weight: 700; }
+    .practice-score-sub { font-size: 13px; color: var(--muted); }
 
     .practice-recognized {
       margin-top: 10px;
@@ -626,21 +777,9 @@
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
 
-    .btn-record.recording {
-      background: var(--danger);
-      animation: pulse 1.2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.4); }
-      50% { box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
-    }
+    .btn-record.recording { background: var(--danger); }
 
     .btn-listen-sample {
       padding: 13px 14px;
@@ -651,25 +790,16 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .practice-note {
       margin-top: 10px;
       font-size: 12.5px;
       color: var(--muted);
-      line-height: 1.4;
     }
 
-    /* Quản lý file JSON */
-    .file-action-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* JSON modal */
+    .file-action-list { display: flex; flex-direction: column; gap: 10px; }
     .file-action-btn {
       width: 100%;
       padding: 13px 14px;
@@ -685,11 +815,6 @@
       cursor: pointer;
       text-align: left;
     }
-
-    .file-action-btn:active {
-      background: #e2e8f0;
-    }
-
     .file-note {
       font-size: 13px;
       color: var(--muted);
@@ -701,7 +826,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Toast thông báo */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -718,32 +842,31 @@
       z-index: 300;
       pointer-events: none;
       white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
-  <!-- Thanh cố định trên cùng -->
   <header class="top-bar">
     <div class="top-row">
-      <button class="btn-add" id="btnOpenAdd" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        Thêm mới
+      <button class="btn-group-select" id="btnOpenGroups" type="button" title="Chọn hoặc quản lý nhóm mẫu câu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        <span class="group-label" id="currentGroupLabel">không xác định</span>
       </button>
-      <button class="btn-file" id="btnOpenFile" type="button" title="Quản lý file mau_cau_data.json">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-        JSON
+
+      <button class="btn-listen-loop" id="btnListenLoop" type="button" title="Luyện nghe liên tục (0.75x)" aria-label="Luyện nghe liên tục">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+
+      <button class="btn-add" id="btnOpenAdd" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Thêm
       </button>
     </div>
 
     <div class="search-box">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <input type="text" class="search-input" id="searchInput" placeholder="Tìm theo nghĩa tiếng Việt..." autocomplete="off" />
       <button class="btn-clear-search" id="btnClearSearch" type="button" aria-label="Xoá tìm kiếm">×</button>
     </div>
@@ -757,8 +880,45 @@
     </div>
   </header>
 
-  <!-- Danh sách mẫu câu -->
+  <div class="listen-banner" id="listenBanner">
+    <span id="listenStatusText">Đang luyện nghe...</span>
+    <button type="button" class="listen-stop-btn" id="btnStopListenBanner">Dừng</button>
+  </div>
+
   <main class="list-container" id="listContainer"></main>
+
+  <!-- Modal Danh sách Nhóm -->
+  <div class="modal-backdrop" id="groupModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>Chọn nhóm mẫu câu</span>
+        <button class="modal-close" id="btnCloseGroupModal" type="button">&times;</button>
+      </div>
+      <button type="button" class="btn-add-group-top" id="btnOpenAddGroup">+ Thêm nhóm</button>
+      <div class="group-list" id="groupList"></div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Nhóm -->
+  <div class="modal-backdrop" id="groupFormModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span id="groupFormTitle">Thêm nhóm mới</span>
+        <button class="modal-close" id="btnCloseGroupForm" type="button">&times;</button>
+      </div>
+      <form id="groupForm">
+        <input type="hidden" id="editGroupOldName" value="" />
+        <div class="form-group">
+          <label for="inputGroupName">Tên nhóm</label>
+          <input type="text" id="inputGroupName" class="form-control" placeholder="VD: An ninh cửa ra vào" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btnCancelGroupForm">Huỷ</button>
+          <button type="submit" class="btn-primary">Lưu nhóm</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Modal Thêm / Sửa mẫu câu -->
   <div class="modal-backdrop" id="formModal">
@@ -769,6 +929,10 @@
       </div>
       <form id="phraseForm">
         <input type="hidden" id="editIndex" value="-1" />
+        <div class="form-group">
+          <label for="selectPhraseGroup">Nhóm</label>
+          <select id="selectPhraseGroup" class="form-control"></select>
+        </div>
         <div class="form-group">
           <label class="label-hanzi" for="inputHanzi">1. Tiếng Hán</label>
           <input type="text" id="inputHanzi" class="form-control input-hanzi" placeholder="VD: 请出示护照。" required />
@@ -789,11 +953,11 @@
     </div>
   </div>
 
-  <!-- Modal Thêm / Sửa từ vựng -->
+  <!-- Modal Thêm / Sửa ghi chú -->
   <div class="modal-backdrop" id="vocabModal">
     <div class="modal-box">
       <div class="modal-title">
-        <span id="vocabModalTitle">Thêm từ vựng</span>
+        <span id="vocabModalTitle">Thêm ghi chú</span>
         <button class="modal-close" id="btnCloseVocab" type="button">&times;</button>
       </div>
       <form id="vocabForm">
@@ -827,10 +991,8 @@
         <span>Luyện tập phát âm</span>
         <button class="modal-close" id="btnClosePractice" type="button">&times;</button>
       </div>
-
       <div class="practice-hanzi-box" id="practiceHanziBox"></div>
       <div class="practice-pinyin" id="practicePinyin"></div>
-
       <div class="practice-score-bar">
         <div>
           <div class="practice-score-text" id="practicePercent">Đạt: 0%</div>
@@ -838,27 +1000,20 @@
         </div>
         <span id="practiceBadge" style="font-size:13px;font-weight:700;color:#64748b;">—</span>
       </div>
-
       <div class="practice-recognized" id="practiceRecognized">Nhận diện: (chưa đọc)</div>
-
       <div class="practice-controls">
         <button type="button" class="btn-record" id="btnRecordPractice">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
           <span id="recordBtnText">Bắt đầu đọc</span>
         </button>
-        <button type="button" class="btn-listen-sample" id="btnListenSample" title="Nghe mẫu 0.75x">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-          0.75x
-        </button>
+        <button type="button" class="btn-listen-sample" id="btnListenSample" title="Nghe mẫu 0.75x">0.75x</button>
       </div>
-
       <div class="practice-note">
-        Dùng nhận diện giọng nói tiếng Trung (zh-CN) của trình duyệt. Khi tổng độ khớp &gt; 50%, các chữ Hán khớp được tô màu xanh lá.
+        Dùng nhận diện giọng nói tiếng Trung (zh-CN). Khi độ khớp &gt; 50%, chữ Hán khớp được tô xanh lá.
       </div>
     </div>
   </div>
 
-  <!-- Modal Quản lý file mau_cau_data.json -->
+  <!-- Modal Quản lý JSON -->
   <div class="modal-backdrop" id="fileModal">
     <div class="modal-box">
       <div class="modal-title">
@@ -866,33 +1021,32 @@
         <button class="modal-close" id="btnCloseFile" type="button">&times;</button>
       </div>
       <div class="file-action-list">
-        <button class="file-action-btn" id="btnLinkFile" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-          Gắn file mau_cau_data.json (tự lưu trực tiếp)
-        </button>
-        <button class="file-action-btn" id="btnExportJson" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Tải xuống file mau_cau_data.json
-        </button>
-        <button class="file-action-btn" id="btnImportJson" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ed6c02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          Nhập dữ liệu từ file JSON
-        </button>
+        <button class="file-action-btn" id="btnLinkFile" type="button">Gắn file mau_cau_data.json (tự lưu trực tiếp)</button>
+        <button class="file-action-btn" id="btnExportJson" type="button">Tải xuống file mau_cau_data.json</button>
+        <button class="file-action-btn" id="btnImportJson" type="button">Nhập dữ liệu từ file JSON</button>
         <input type="file" id="hiddenFileInput" accept=".json,application/json" style="display: none;" />
       </div>
       <div class="file-note">
-        Mọi thay đổi (mẫu câu và từ vựng) đều được lưu ngay vào bộ nhớ trình duyệt (localStorage). Nếu trình duyệt hỗ trợ File System Access API, hãy bấm <b>Gắn file</b> để ghi trực tiếp vào <b>mau_cau_data.json</b> ngay khi cập nhật.
+        Khi nhập JSON cũ (mảng không có trường <b>group</b>), hệ thống tự động đưa vào nhóm <b>không xác định</b>.
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'mau_cau_data_v1';
-    const DEFAULT_DATA = [
+    const STORAGE_KEY = 'mau_cau_data_v2';
+    const LEGACY_STORAGE_KEY = 'mau_cau_data_v1';
+    const DEFAULT_GROUP = 'không xác định';
+    const SPEECH_RATE = 0.75;
+    const DATA_FILE_NAME = 'mau_cau_data.json';
+    const IDB_NAME = 'mau_cau_fs_db';
+    const IDB_STORE = 'handles';
+    const IDB_KEY = 'mau_cau_dir_handle';
+
+    const DEFAULT_PHRASES = [
       {
+        group: DEFAULT_GROUP,
         hanzi: '请检查我的护照。',
         pinyin: 'Qǐng jiǎnchá wǒ de hùzhào.',
         viet: 'Làm ơn kiểm tra hộ chiếu của tôi.',
@@ -902,6 +1056,7 @@
         ]
       },
       {
+        group: DEFAULT_GROUP,
         hanzi: '请出示您的护照和签证。',
         pinyin: 'Qǐng chūshì nín de hùzhào hé qiānzhèng.',
         viet: 'Vui lòng xuất trình hộ chiếu và visa của quý khách.',
@@ -911,6 +1066,7 @@
         ]
       },
       {
+        group: DEFAULT_GROUP,
         hanzi: '这里不能拍照。',
         pinyin: 'Zhèlǐ bù néng pāizhào.',
         viet: 'Ở đây không được chụp ảnh.',
@@ -919,6 +1075,7 @@
         ]
       },
       {
+        group: DEFAULT_GROUP,
         hanzi: '洗手间在那边。',
         pinyin: 'Xǐshǒujiān zài nà biān.',
         viet: 'Nhà vệ sinh ở phía bên kia.',
@@ -928,6 +1085,8 @@
       }
     ];
 
+    let groups = [DEFAULT_GROUP];
+    let currentGroup = DEFAULT_GROUP;
     let phrases = [];
     let fileHandle = null;
 
@@ -935,24 +1094,43 @@
     let currentPracticeIdx = -1;
     let recognition = null;
     let isRecording = false;
-    let lastMatchedFlags = [];
 
-    // Trạng thái tô màu karaoke cho mẫu câu
+    // Trạng thái tô màu karaoke & luyện nghe liên tục
     let karaokeTimer = null;
     let activeKaraokeRow = null;
+    let isListeningLoop = false;
+    let listenAbortToken = 0;
 
-    // DOM elements
+    // DOM refs
+    const currentGroupLabel = document.getElementById('currentGroupLabel');
+    const btnOpenGroups = document.getElementById('btnOpenGroups');
+    const btnListenLoop = document.getElementById('btnListenLoop');
+    const listenBanner = document.getElementById('listenBanner');
+    const listenStatusText = document.getElementById('listenStatusText');
+    const btnStopListenBanner = document.getElementById('btnStopListenBanner');
+
     const listContainer = document.getElementById('listContainer');
     const searchInput = document.getElementById('searchInput');
     const btnClearSearch = document.getElementById('btnClearSearch');
     const countLabel = document.getElementById('countLabel');
     const fileDot = document.getElementById('fileDot');
     const fileStatusText = document.getElementById('fileStatusText');
+    fileStatusText.parentElement.style.cursor = "pointer";
+    fileStatusText.parentElement.addEventListener("click", async () => { await ensureLocalMauCauFolderAndFile(true); renderList(); });
+
+    const groupModal = document.getElementById('groupModal');
+    const groupListEl = document.getElementById('groupList');
+    const groupFormModal = document.getElementById('groupFormModal');
+    const groupFormTitle = document.getElementById('groupFormTitle');
+    const groupForm = document.getElementById('groupForm');
+    const editGroupOldName = document.getElementById('editGroupOldName');
+    const inputGroupName = document.getElementById('inputGroupName');
 
     const formModal = document.getElementById('formModal');
     const formModalTitle = document.getElementById('formModalTitle');
     const phraseForm = document.getElementById('phraseForm');
     const editIndexInput = document.getElementById('editIndex');
+    const selectPhraseGroup = document.getElementById('selectPhraseGroup');
     const inputHanzi = document.getElementById('inputHanzi');
     const inputPinyin = document.getElementById('inputPinyin');
     const inputViet = document.getElementById('inputViet');
@@ -993,14 +1171,14 @@
     function removeVietnameseTones(str) {
       return (str || '')
         .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
+        .replace(/[\u0300-\u036f]/g, '')
         .replace(/đ/g, 'd')
         .replace(/Đ/g, 'D')
         .toLowerCase();
     }
 
     function isHanziChar(ch) {
-      return /[一-鿿]/.test(ch);
+      return /[\u4e00-\u9fff]/.test(ch);
     }
 
     function clearKaraokeHighlight() {
@@ -1009,91 +1187,463 @@
         karaokeTimer = null;
       }
       if (activeKaraokeRow) {
-        activeKaraokeRow.querySelectorAll('.hanzi-char.speaking').forEach(el => {
-          el.classList.remove('speaking');
-        });
+        activeKaraokeRow.querySelectorAll('.hanzi-char.speaking').forEach(el => el.classList.remove('speaking'));
         activeKaraokeRow = null;
+      }
+      document.querySelectorAll('.viet-row.speaking-viet').forEach(el => el.classList.remove('speaking-viet'));
+      document.querySelectorAll('.vocab-item.speaking-vocab').forEach(el => el.classList.remove('speaking-vocab'));
+      document.querySelectorAll('.card.listening-active').forEach(el => el.classList.remove('listening-active'));
+    }
+
+    function speakTextPromise(text, lang = 'zh-CN', rate = SPEECH_RATE, hanziRowEl = null, extraEl = null, token = null) {
+      return new Promise((resolve) => {
+        if (!('speechSynthesis' in window) || !text) {
+          resolve();
+          return;
+        }
+        if (token !== null && token !== listenAbortToken) {
+          resolve();
+          return;
+        }
+
+        clearKaraokeHighlight();
+        window.speechSynthesis.cancel();
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = rate;
+        utter.pitch = 1.0;
+
+        if (extraEl) extraEl.classList.add('speaking-viet');
+
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          clearKaraokeHighlight();
+          resolve();
+        };
+
+        if (hanziRowEl && lang.startsWith('zh')) {
+          activeKaraokeRow = hanziRowEl;
+          const spans = Array.from(hanziRowEl.querySelectorAll('.hanzi-char'));
+          const hanziIndices = [];
+          spans.forEach((sp, i) => {
+            if (isHanziChar(sp.textContent)) hanziIndices.push(i);
+          });
+
+          let boundaryFired = false;
+          const highlightRange = (startIdx, length = 1) => {
+            spans.forEach(sp => sp.classList.remove('speaking'));
+            for (let i = startIdx; i < startIdx + length && i < spans.length; i++) {
+              if (isHanziChar(spans[i].textContent)) spans[i].classList.add('speaking');
+            }
+          };
+
+          utter.onboundary = (event) => {
+            if (event.name === 'word' || event.name === 'sentence' || typeof event.charIndex === 'number') {
+              boundaryFired = true;
+              if (karaokeTimer) {
+                clearInterval(karaokeTimer);
+                karaokeTimer = null;
+              }
+              const start = event.charIndex || 0;
+              const len = event.charLength && event.charLength > 0 ? event.charLength : 1;
+              const mappedStart = start >= spans.length && hanziIndices.length > 0
+                ? hanziIndices[hanziIndices.length - 1]
+                : start;
+              highlightRange(mappedStart, len);
+            }
+          };
+
+          utter.onstart = () => {
+            setTimeout(() => {
+              if (boundaryFired || activeKaraokeRow !== hanziRowEl || hanziIndices.length === 0) return;
+              let step = 0;
+              highlightRange(hanziIndices[step], 1);
+              step++;
+              const stepMs = Math.max(110, Math.round(145 / rate));
+              karaokeTimer = setInterval(() => {
+                if (activeKaraokeRow !== hanziRowEl || step >= hanziIndices.length) {
+                  clearInterval(karaokeTimer);
+                  karaokeTimer = null;
+                  return;
+                }
+                highlightRange(hanziIndices[step], 1);
+                step++;
+              }, stepMs);
+            }, 20);
+          };
+        }
+
+        utter.onend = finish;
+        utter.onerror = finish;
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    async function incrementListenCount(phraseIdx, delta = 1) {
+      const item = phrases[phraseIdx];
+      if (!item) return;
+      item.listenCount = (Number(item.listenCount) || 0) + delta;
+      const badge = listContainer.querySelector(`.card[data-phrase-idx="${phraseIdx}"] .listen-count-badge`);
+      if (badge) {
+        badge.textContent = String(item.listenCount);
+        badge.classList.toggle('mastered', item.listenCount > 21);
+      }
+      await saveData(false);
+    }
+
+    function speakChinese(text, rate = SPEECH_RATE, hanziRowEl = null) {
+      stopListenLoop(false);
+      speakTextPromise(text, 'zh-CN', rate, hanziRowEl, null, null);
+    }
+
+    function sleep(ms, token) {
+      return new Promise((resolve) => {
+        const t = setTimeout(() => resolve(token === listenAbortToken), ms);
+        if (token !== listenAbortToken) {
+          clearTimeout(t);
+          resolve(false);
+        }
+      });
+    }
+
+    function stopListenLoop(showMsg = true) {
+      if (!isListeningLoop && listenAbortToken === 0) return;
+      isListeningLoop = false;
+      listenAbortToken++;
+      clearKaraokeHighlight();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      listenBanner.classList.remove('show');
+      btnListenLoop.classList.remove('active');
+      if (showMsg) showToast('Đã dừng luyện nghe');
+    }
+
+    async function startListenLoop() {
+      const items = getFilteredPhrases();
+      if (items.length === 0) {
+        showToast('Không có mẫu câu nào để luyện nghe');
+        return;
+      }
+
+      stopListenLoop(false);
+      stopRecognition();
+
+      isListeningLoop = true;
+      const myToken = ++listenAbortToken;
+      btnListenLoop.classList.add('active');
+      listenBanner.classList.add('show');
+
+      for (let i = 0; i < items.length; i++) {
+        if (myToken !== listenAbortToken) break;
+        const { item, idx } = items[i];
+        const cardEl = listContainer.querySelector(`.card[data-phrase-idx="${idx}"]`);
+        const hanziRowEl = cardEl ? cardEl.querySelector('.hanzi-row') : null;
+        const vietRowEl = cardEl ? cardEl.querySelector('.viet-row') : null;
+
+        if (cardEl) {
+          cardEl.classList.add('listening-active');
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // 5 lần nghe mẫu câu: 2 Trung - 1 Việt - 2 Trung, cách nhau 1s
+        const seq = [
+          { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 1/5' },
+          { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 2/5' },
+          { text: item.viet,  lang: 'vi-VN', useHanzi: false, useViet: true, label: 'Việt 3/5' },
+          { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 4/5' },
+          { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 5/5' }
+        ];
+
+        for (let s = 0; s < seq.length; s++) {
+          if (myToken !== listenAbortToken) break;
+          const step = seq[s];
+          listenStatusText.textContent = `Câu ${i + 1}/${items.length} · ${step.label} (0.75x)`;
+          await speakTextPromise(
+            step.text,
+            step.lang,
+            SPEECH_RATE,
+            step.useHanzi ? hanziRowEl : null,
+            step.useViet ? vietRowEl : null,
+            myToken
+          );
+          if (s < seq.length - 1) {
+            const ok = await sleep(1000, myToken);
+            if (!ok) break;
+          }
+        }
+
+        if (myToken !== listenAbortToken) break;
+
+        // Nếu có từ vựng ghi chú: cách 2s đọc từng từ (1 Trung, 1 Việt)
+        if (Array.isArray(item.vocab) && item.vocab.length > 0) {
+          const okVocabGap = await sleep(2000, myToken);
+          if (!okVocabGap) break;
+
+          const vocabEls = cardEl ? Array.from(cardEl.querySelectorAll('.vocab-item')) : [];
+          for (let v = 0; v < item.vocab.length; v++) {
+            if (myToken !== listenAbortToken) break;
+            const vocabItem = item.vocab[v];
+            const vEl = vocabEls[v] || null;
+            listenStatusText.textContent = `Câu ${i + 1}/${items.length} · Ghi chú ${v + 1}/${item.vocab.length} (Trung)`;
+            await speakTextPromise(vocabItem.hanzi, 'zh-CN', SPEECH_RATE, null, vEl, myToken);
+            const okMid = await sleep(1000, myToken);
+            if (!okMid) break;
+
+            listenStatusText.textContent = `Câu ${i + 1}/${items.length} · Ghi chú ${v + 1}/${item.vocab.length} (Việt)`;
+            await speakTextPromise(vocabItem.viet, 'vi-VN', SPEECH_RATE, null, vEl, myToken);
+            if (v < item.vocab.length - 1) {
+              const okNextV = await sleep(1000, myToken);
+              if (!okNextV) break;
+            }
+          }
+        }
+
+        if (myToken === listenAbortToken) {
+          await incrementListenCount(idx, 1);
+        }
+        if (cardEl) cardEl.classList.remove('listening-active');
+
+        if (i < items.length - 1) {
+          listenStatusText.textContent = `Nghỉ 2s trước câu ${i + 2}/${items.length}...`;
+          const okGap = await sleep(2000, myToken);
+          if (!okGap) break;
+        }
+      }
+
+      stopListenLoop(false);
+    }
+
+    function normalizePhrase(item) {
+      const grp = item && typeof item.group === 'string' && item.group.trim()
+        ? item.group.trim()
+        : DEFAULT_GROUP;
+      return {
+        group: grp,
+        hanzi: (item && item.hanzi) || '',
+        pinyin: (item && item.pinyin) || '',
+        viet: (item && item.viet) || '',
+        vocab: Array.isArray(item && item.vocab) ? item.vocab : [],
+        listenCount: Number(item && item.listenCount) || 0
+      };
+    }
+
+    function ensureGroupsIntegrity() {
+      if (!Array.isArray(groups) || groups.length === 0) groups = [DEFAULT_GROUP];
+      if (!groups.includes(DEFAULT_GROUP)) groups.unshift(DEFAULT_GROUP);
+      phrases.forEach((p) => {
+        if (!p.group || !groups.includes(p.group)) {
+          p.group = DEFAULT_GROUP;
+        }
+      });
+      if (!currentGroup || !groups.includes(currentGroup)) {
+        currentGroup = DEFAULT_GROUP;
       }
     }
 
-    function speakChinese(text, rate = 1.0, hanziRowEl = null) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Trình duyệt không hỗ trợ phát âm');
+    function serializePayload() {
+      return JSON.stringify({
+        groups,
+        currentGroup,
+        phrases
+      }, null, 2);
+    }
+
+
+    function openHandleDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadSavedDirHandle() {
+      try {
+        const db = await openHandleDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get(IDB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function saveDirHandle(handle) {
+      try {
+        const db = await openHandleDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.put(handle, IDB_KEY);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    let localDirHandle = null;
+    let localDataFileHandle = null;
+
+    async function applyParsedData(data) {
+      let importedPhrases = [];
+      let importedGroups = [DEFAULT_GROUP];
+      let importedCurrentGroup = DEFAULT_GROUP;
+
+      if (Array.isArray(data)) {
+        importedPhrases = data.filter(x => x && (x.hanzi || x.pinyin || x.viet)).map(normalizePhrase);
+      } else if (data && Array.isArray(data.phrases)) {
+        importedPhrases = data.phrases.filter(x => x && (x.hanzi || x.pinyin || x.viet)).map(normalizePhrase);
+        if (Array.isArray(data.groups)) importedGroups = data.groups.filter(Boolean);
+        if (typeof data.currentGroup === 'string' && data.currentGroup.trim()) {
+          importedCurrentGroup = data.currentGroup.trim();
+        }
+      } else {
+        return false;
+      }
+
+      phrases = importedPhrases;
+      groups = Array.from(new Set([DEFAULT_GROUP, ...importedGroups, ...phrases.map(p => p.group)]));
+      currentGroup = importedCurrentGroup;
+      ensureGroupsIntegrity();
+      return true;
+    }
+
+    async function writeLocalFileDirect(jsonStr) {
+      if (!localDataFileHandle) return false;
+      try {
+        const writable = await localDataFileHandle.createWritable();
+        await writable.write(jsonStr);
+        await writable.close();
+        return true;
+      } catch (err) {
+        console.error(err);
+        return false;
+      }
+    }
+
+    async function ensureLocalMauCauFolderAndFile(askPermissionIfNeeded = false) {
+      if (!('showDirectoryPicker' in window)) return false;
+      try {
+        let dir = localDirHandle || (await loadSavedDirHandle());
+        if (dir) {
+          const opts = { mode: 'readwrite' };
+          let perm = await dir.queryPermission(opts);
+          if (perm !== 'granted' && askPermissionIfNeeded) {
+            perm = await dir.requestPermission(opts);
+          }
+          if (perm !== 'granted') return false;
+        } else if (askPermissionIfNeeded) {
+          dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+        } else {
+          return false;
+        }
+
+        localDirHandle = dir;
+        await saveDirHandle(dir);
+
+        let targetDir = dir;
+        if (dir.name !== 'mau_cau') {
+          targetDir = await dir.getDirectoryHandle('mau_cau', { create: true });
+        }
+        localDataFileHandle = await targetDir.getFileHandle(DATA_FILE_NAME, { create: true });
+        const file = await localDataFileHandle.getFile();
+        const text = await file.text();
+        if (text && text.trim()) {
+          const parsed = JSON.parse(text);
+          await applyParsedData(parsed);
+          updateFileStatus('Đã gắn thư mục mau_cau/' + DATA_FILE_NAME, true);
+          showToast('load thành công');
+        } else {
+          phrases = [];
+          groups = [DEFAULT_GROUP];
+          currentGroup = DEFAULT_GROUP;
+          ensureGroupsIntegrity();
+          await writeLocalFileDirect(serializePayload());
+          updateFileStatus('Đã tạo mau_cau/' + DATA_FILE_NAME, true);
+          showToast('Đã tạo mới mau_cau_data.json (trắng)');
+        }
+        return true;
+      } catch (err) {
+        console.error(err);
+        return false;
+      }
+    }
+
+    async function initAutoStorage() {
+      // 1. Thu doc ./mau_cau_data.json cung thu muc tren GitHub Pages / web server
+      try {
+        const res = await fetch('./' + DATA_FILE_NAME, { cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          if (text && text.trim()) {
+            const parsed = JSON.parse(text);
+            const ok = await applyParsedData(parsed);
+            if (ok) {
+              localStorage.setItem(STORAGE_KEY, serializePayload());
+              updateFileStatus('GitHub/Web: ' + DATA_FILE_NAME + ' (chỉ đọc)', false);
+              showToast('load thành công');
+              renderList();
+              return;
+            }
+          } else {
+            phrases = [];
+            groups = [DEFAULT_GROUP];
+            currentGroup = DEFAULT_GROUP;
+            ensureGroupsIntegrity();
+            updateFileStatus('GitHub/Web: file trắng', false);
+            showToast('load thành công');
+            renderList();
+            return;
+          }
+        }
+      } catch (e) {
+        // Fallback sang thu muc may mau_cau
+      }
+
+      // 2. Fallback: thu truy cap thu muc mau_cau tren may qua IndexedDB handle
+      const okLocal = await ensureLocalMauCauFolderAndFile(false);
+      if (okLocal) {
+        renderList();
         return;
       }
-      clearKaraokeHighlight();
-      window.speechSynthesis.cancel();
 
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'zh-CN';
-      utter.rate = rate;
-      utter.pitch = 1.0;
-
-      if (hanziRowEl) {
-        activeKaraokeRow = hanziRowEl;
-        const spans = Array.from(hanziRowEl.querySelectorAll('.hanzi-char'));
-        const hanziIndices = [];
-        spans.forEach((sp, i) => {
-          if (isHanziChar(sp.textContent)) hanziIndices.push(i);
-        });
-
-        let boundaryFired = false;
-
-        const highlightRange = (startIdx, length = 1) => {
-          spans.forEach(sp => sp.classList.remove('speaking'));
-          for (let i = startIdx; i < startIdx + length && i < spans.length; i++) {
-            if (isHanziChar(spans[i].textContent)) {
-              spans[i].classList.add('speaking');
-            }
-          }
-        };
-
-        utter.onboundary = (event) => {
-          if (event.name === 'word' || event.name === 'sentence' || typeof event.charIndex === 'number') {
-            boundaryFired = true;
-            if (karaokeTimer) {
-              clearInterval(karaokeTimer);
-              karaokeTimer = null;
-            }
-            const start = event.charIndex || 0;
-            const len = event.charLength && event.charLength > 0 ? event.charLength : 1;
-            highlightRange(start, len);
-          }
-        };
-
-        utter.onstart = () => {
-          // Dự phòng khi trình duyệt/giọng đọc không bắn sự kiện onboundary
-          setTimeout(() => {
-            if (boundaryFired || activeKaraokeRow !== hanziRowEl || hanziIndices.length === 0) return;
-            let step = 0;
-            highlightRange(hanziIndices[step], 1);
-            step++;
-            const stepMs = Math.max(110, Math.round(145 / rate));
-            karaokeTimer = setInterval(() => {
-              if (activeKaraokeRow !== hanziRowEl || step >= hanziIndices.length) {
-                clearInterval(karaokeTimer);
-                karaokeTimer = null;
-                return;
-              }
-              highlightRange(hanziIndices[step], 1);
-              step++;
-            }, stepMs);
-          }, 20);
-        };
-
-        utter.onend = () => clearKaraokeHighlight();
-        utter.onerror = () => clearKaraokeHighlight();
-      }
-
-      window.speechSynthesis.speak(utter);
+      // 3. Neu chua co quyen thu muc may, load tu localStorage + goi y cap quyen 1 lan
+      loadData();
+      updateFileStatus('Chưa gắn thư mục mau_cau (bấm trạng thái để chọn)', false);
+      renderList();
     }
 
     async function saveData(showMsg = true) {
-      const jsonStr = JSON.stringify(phrases, null, 2);
+      ensureGroupsIntegrity();
+      const jsonStr = serializePayload();
       try {
         localStorage.setItem(STORAGE_KEY, jsonStr);
       } catch (e) {
         console.error(e);
+      }
+
+      if (localDataFileHandle) {
+        const ok = await writeLocalFileDirect(jsonStr);
+        if (ok) {
+          updateFileStatus('Đã lưu mau_cau/' + DATA_FILE_NAME, true);
+          if (showMsg) showToast('Đã lưu trực tiếp vào mau_cau_data.json');
+          return;
+        }
       }
 
       if (fileHandle) {
@@ -1104,67 +1654,80 @@
           if (showMsg) showToast('Đã lưu vào mau_cau_data.json');
           return;
         } catch (err) {
-          console.error('Lỗi ghi file:', err);
+          console.error(err);
           fileHandle = null;
-          updateFileStatus();
+          updateFileStatus('Mất quyền file, lưu bộ nhớ máy', false);
           if (showMsg) showToast('Mất quyền file, đã lưu bộ nhớ máy');
           return;
         }
       }
-      if (showMsg) showToast('Đã lưu dữ liệu');
-    }
-
-    function normalizePhrase(item) {
-      return {
-        hanzi: item.hanzi || '',
-        pinyin: item.pinyin || '',
-        viet: item.viet || '',
-        vocab: Array.isArray(item.vocab) ? item.vocab : []
-      };
+      if (showMsg) showToast('Đã lưu bộ nhớ máy (GitHub Pages không ghi trực tiếp được)');
     }
 
     function loadData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            phrases = parsed.map(normalizePhrase);
+        const rawV2 = localStorage.getItem(STORAGE_KEY);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          if (parsed && Array.isArray(parsed.phrases)) {
+            groups = Array.isArray(parsed.groups) ? parsed.groups.filter(Boolean) : [DEFAULT_GROUP];
+            phrases = parsed.phrases.map(normalizePhrase);
+            currentGroup = parsed.currentGroup || DEFAULT_GROUP;
+            ensureGroupsIntegrity();
+            return;
+          }
+        }
+        const rawV1 = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (rawV1) {
+          const parsedV1 = JSON.parse(rawV1);
+          if (Array.isArray(parsedV1)) {
+            groups = [DEFAULT_GROUP];
+            currentGroup = DEFAULT_GROUP;
+            phrases = parsedV1.map(normalizePhrase);
+            ensureGroupsIntegrity();
             return;
           }
         }
       } catch (e) {
         console.error(e);
       }
-      phrases = DEFAULT_DATA.map(normalizePhrase);
+      groups = [DEFAULT_GROUP];
+      currentGroup = DEFAULT_GROUP;
+      phrases = DEFAULT_PHRASES.map(normalizePhrase);
+      ensureGroupsIntegrity();
     }
 
-    function updateFileStatus() {
-      if (fileHandle) {
+    function updateFileStatus(label = '', linked = false) {
+      if (linked) {
         fileDot.classList.add('linked');
-        fileStatusText.textContent = 'Đã gắn mau_cau_data.json';
       } else {
         fileDot.classList.remove('linked');
-        fileStatusText.textContent = 'Tự lưu bộ nhớ máy';
       }
+      if (label) fileStatusText.textContent = label;
     }
 
-    function renderList() {
-      clearKaraokeHighlight();
+    function getFilteredPhrases() {
       const query = searchInput.value.trim();
       const normQuery = removeVietnameseTones(query);
-      btnClearSearch.style.display = query ? 'block' : 'none';
-
-      const filtered = phrases
+      return phrases
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => {
+          if ((item.group || DEFAULT_GROUP) !== currentGroup) return false;
           if (!normQuery) return true;
           return removeVietnameseTones(item.viet).includes(normQuery);
         });
+    }
 
+    function renderList() {
+      ensureGroupsIntegrity();
+      currentGroupLabel.textContent = currentGroup;
+      const query = searchInput.value.trim();
+      btnClearSearch.style.display = query ? 'block' : 'none';
+
+      const filtered = getFilteredPhrases();
       countLabel.textContent = query
-        ? `Tìm thấy ${filtered.length}/${phrases.length} mẫu câu`
-        : `${phrases.length} mẫu câu`;
+        ? `Tìm thấy ${filtered.length} mẫu câu · ${currentGroup}`
+        : `${filtered.length} mẫu câu · ${currentGroup}`;
 
       listContainer.innerHTML = '';
 
@@ -1172,8 +1735,8 @@
         const empty = document.createElement('div');
         empty.className = 'empty-state';
         empty.textContent = query
-          ? 'Không tìm thấy mẫu câu phù hợp.'
-          : 'Chưa có mẫu câu nào. Bấm "Thêm mới" để bắt đầu.';
+          ? 'Không tìm thấy mẫu câu phù hợp trong nhóm này.'
+          : 'Nhóm này chưa có mẫu câu nào. Bấm "Thêm" để bắt đầu.';
         listContainer.appendChild(empty);
         return;
       }
@@ -1181,6 +1744,14 @@
       filtered.forEach(({ item, idx }) => {
         const card = document.createElement('article');
         card.className = 'card';
+        card.dataset.phraseIdx = String(idx);
+
+        const countVal = Number(item.listenCount) || 0;
+        const countBadge = document.createElement('span');
+        countBadge.className = 'listen-count-badge' + (countVal > 21 ? ' mastered' : '');
+        countBadge.title = 'Số lần đã nghe';
+        countBadge.textContent = String(countVal);
+        card.appendChild(countBadge);
 
         const cardHeader = document.createElement('div');
         cardHeader.className = 'card-header';
@@ -1191,15 +1762,13 @@
         const vocabBtn = document.createElement('button');
         vocabBtn.type = 'button';
         vocabBtn.className = 'btn-vocab';
-        vocabBtn.title = 'Thêm ghi chú cho mẫu câu này';
-        vocabBtn.innerHTML = 'Ghi chú';
+        vocabBtn.textContent = 'Ghi chú';
         vocabBtn.addEventListener('click', () => openAddVocabModal(idx));
 
         const practiceBtn = document.createElement('button');
         practiceBtn.type = 'button';
         practiceBtn.className = 'btn-practice';
-        practiceBtn.title = 'Luyện tập phát âm mẫu câu này';
-        practiceBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg> Luyện tập';
+        practiceBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg> Luyện tập';
         practiceBtn.addEventListener('click', () => openPracticeModal(idx));
 
         leftActions.appendChild(vocabBtn);
@@ -1208,21 +1777,21 @@
         const speakLineBtn = document.createElement('button');
         speakLineBtn.type = 'button';
         speakLineBtn.className = 'icon-btn btn-speak-line';
-        speakLineBtn.title = 'Phát âm cả dòng (1x)';
-        speakLineBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+        speakLineBtn.title = 'Phát âm cả dòng (0.75x)';
+        speakLineBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
 
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.className = 'icon-btn btn-edit';
         editBtn.title = 'Sửa mẫu câu';
-        editBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+        editBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
         editBtn.addEventListener('click', () => openEditModal(idx));
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'icon-btn btn-delete';
         delBtn.title = 'Xoá mẫu câu';
-        delBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
+        delBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>';
         delBtn.addEventListener('click', () => deletePhrase(idx));
 
         cardHeader.appendChild(leftActions);
@@ -1241,7 +1810,7 @@
           sp.textContent = ch;
           hanziRow.appendChild(sp);
         });
-        speakLineBtn.addEventListener('click', () => speakChinese(item.hanzi, 0.75, hanziRow));
+        speakLineBtn.addEventListener('click', () => speakChinese(item.hanzi, SPEECH_RATE, hanziRow));
 
         const pinyinRow = document.createElement('div');
         pinyinRow.className = 'pinyin-row';
@@ -1261,7 +1830,6 @@
         if (Array.isArray(item.vocab) && item.vocab.length > 0) {
           const vocabListEl = document.createElement('div');
           vocabListEl.className = 'vocab-list';
-
           item.vocab.forEach((v, vIdx) => {
             const vRow = document.createElement('div');
             vRow.className = 'vocab-item';
@@ -1270,8 +1838,7 @@
             vHanziBtn.type = 'button';
             vHanziBtn.className = 'vocab-hanzi-btn';
             vHanziBtn.textContent = v.hanzi || '';
-            vHanziBtn.title = 'Bấm để phát âm';
-            vHanziBtn.addEventListener('click', () => speakChinese(v.hanzi || '', 1.0));
+            vHanziBtn.addEventListener('click', () => speakChinese(v.hanzi || '', SPEECH_RATE));
 
             const vPinyin = document.createElement('div');
             vPinyin.className = 'vocab-pinyin';
@@ -1285,7 +1852,7 @@
             vEditBtn.type = 'button';
             vEditBtn.className = 'vocab-edit-btn';
             vEditBtn.title = 'Sửa ghi chú';
-            vEditBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+            vEditBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
             vEditBtn.addEventListener('click', () => openEditVocabModal(idx, vIdx));
 
             vRow.appendChild(vHanziBtn);
@@ -1294,7 +1861,6 @@
             vRow.appendChild(vEditBtn);
             vocabListEl.appendChild(vRow);
           });
-
           card.appendChild(vocabListEl);
         }
 
@@ -1302,7 +1868,259 @@
       });
     }
 
-    // Luyện tập phát âm & chấm điểm
+    // Quản lý nhóm
+    function renderGroupList() {
+      ensureGroupsIntegrity();
+      groupListEl.innerHTML = '';
+      groups.forEach((grp) => {
+        const count = phrases.filter(p => (p.group || DEFAULT_GROUP) === grp).length;
+        const isDefault = grp === DEFAULT_GROUP;
+
+        const row = document.createElement('div');
+        row.className = 'group-row' + (grp === currentGroup ? ' active' : '');
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'group-mini-btn edit';
+        editBtn.title = isDefault ? 'Nhóm mặc định không thể sửa' : 'Sửa tên nhóm';
+        editBtn.disabled = isDefault;
+        editBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+        editBtn.addEventListener('click', () => openEditGroupModal(grp));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'group-mini-btn del';
+        delBtn.title = isDefault ? 'Nhóm mặc định không thể xoá' : 'Xoá nhóm';
+        delBtn.disabled = isDefault;
+        delBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>';
+        delBtn.addEventListener('click', () => deleteGroup(grp));
+
+        const selBtn = document.createElement('button');
+        selBtn.type = 'button';
+        selBtn.className = 'group-select-btn';
+        selBtn.innerHTML = `<span>${grp}</span><span class="group-count">${count} câu</span>`;
+        selBtn.addEventListener('click', async () => {
+          stopListenLoop(false);
+          currentGroup = grp;
+          groupModal.classList.remove('open');
+          renderList();
+          try { localStorage.setItem(STORAGE_KEY, serializePayload()); } catch (e) {}
+        });
+
+        row.appendChild(editBtn);
+        row.appendChild(delBtn);
+        row.appendChild(selBtn);
+        groupListEl.appendChild(row);
+      });
+    }
+
+    function openAddGroupModal() {
+      groupFormTitle.textContent = 'Thêm nhóm mới';
+      editGroupOldName.value = '';
+      inputGroupName.value = '';
+      groupFormModal.classList.add('open');
+      setTimeout(() => inputGroupName.focus(), 80);
+    }
+
+    function openEditGroupModal(grpName) {
+      groupFormTitle.textContent = 'Sửa tên nhóm';
+      editGroupOldName.value = grpName;
+      inputGroupName.value = grpName;
+      groupFormModal.classList.add('open');
+      setTimeout(() => inputGroupName.focus(), 80);
+    }
+
+    groupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newName = inputGroupName.value.trim();
+      if (!newName) return;
+      const oldName = editGroupOldName.value;
+
+      if (!confirm(oldName ? `Xác nhận lưu đổi tên nhóm thành "${newName}"?` : `Xác nhận lưu tạo nhóm "${newName}"?`)) {
+        return;
+      }
+
+      if (oldName) {
+        if (groups.includes(newName) && newName !== oldName) {
+          showToast('Tên nhóm đã tồn tại');
+          return;
+        }
+        groups = groups.map(g => (g === oldName ? newName : g));
+        phrases.forEach(p => { if (p.group === oldName) p.group = newName; });
+        if (currentGroup === oldName) currentGroup = newName;
+      } else {
+        if (groups.includes(newName)) {
+          showToast('Nhóm đã tồn tại');
+          return;
+        }
+        groups.push(newName);
+        currentGroup = newName;
+      }
+
+      groupFormModal.classList.remove('open');
+      renderGroupList();
+      renderList();
+      await saveData(true);
+    });
+
+    async function deleteGroup(grpName) {
+      if (grpName === DEFAULT_GROUP) return;
+      if (!confirm(`Xác nhận xoá nhóm "${grpName}"? Các mẫu câu bên trong sẽ chuyển về "${DEFAULT_GROUP}".`)) {
+        return;
+      }
+      phrases.forEach(p => { if (p.group === grpName) p.group = DEFAULT_GROUP; });
+      groups = groups.filter(g => g !== grpName);
+      if (currentGroup === grpName) currentGroup = DEFAULT_GROUP;
+      renderGroupList();
+      renderList();
+      await saveData(true);
+    }
+
+    // Form mẫu câu
+    function populateGroupSelect(selectedGrp) {
+      ensureGroupsIntegrity();
+      selectPhraseGroup.innerHTML = '';
+      groups.forEach((grp) => {
+        const opt = document.createElement('option');
+        opt.value = grp;
+        opt.textContent = grp;
+        if (grp === selectedGrp) opt.selected = true;
+        selectPhraseGroup.appendChild(opt);
+      });
+    }
+
+    function openAddModal() {
+      formModalTitle.textContent = 'Thêm mẫu câu mới';
+      editIndexInput.value = '-1';
+      populateGroupSelect(currentGroup);
+      inputHanzi.value = '';
+      inputPinyin.value = '';
+      inputViet.value = '';
+      formModal.classList.add('open');
+      setTimeout(() => inputHanzi.focus(), 80);
+    }
+
+    function openEditModal(idx) {
+      const item = phrases[idx];
+      if (!item) return;
+      formModalTitle.textContent = 'Sửa mẫu câu';
+      editIndexInput.value = String(idx);
+      populateGroupSelect(item.group || DEFAULT_GROUP);
+      inputHanzi.value = item.hanzi;
+      inputPinyin.value = item.pinyin;
+      inputViet.value = item.viet;
+      formModal.classList.add('open');
+      setTimeout(() => inputHanzi.focus(), 80);
+    }
+
+    phraseForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const grp = selectPhraseGroup.value || DEFAULT_GROUP;
+      const hanzi = inputHanzi.value.trim();
+      const pinyin = inputPinyin.value.trim();
+      const viet = inputViet.value.trim();
+      if (!hanzi || !pinyin || !viet) return;
+
+      const idx = parseInt(editIndexInput.value, 10);
+      const isEdit = idx >= 0 && idx < phrases.length;
+      if (!confirm(isEdit ? 'Xác nhận lưu thay đổi mẫu câu này?' : `Xác nhận lưu mẫu câu mới vào nhóm "${grp}"?`)) {
+        return;
+      }
+
+      if (isEdit) {
+        phrases[idx] = {
+          group: grp,
+          hanzi,
+          pinyin,
+          viet,
+          vocab: Array.isArray(phrases[idx].vocab) ? phrases[idx].vocab : [],
+          listenCount: Number(phrases[idx].listenCount) || 0
+        };
+      } else {
+        phrases.unshift({ group: grp, hanzi, pinyin, viet, vocab: [], listenCount: 0 });
+        currentGroup = grp;
+      }
+
+      formModal.classList.remove('open');
+      renderList();
+      await saveData(true);
+    });
+
+    async function deletePhrase(idx) {
+      const item = phrases[idx];
+      if (!item) return;
+      if (!confirm(`Xác nhận xoá mẫu câu này?
+${item.hanzi}
+${item.viet}`)) return;
+      phrases.splice(idx, 1);
+      renderList();
+      await saveData(true);
+    }
+
+    // Form ghi chú
+    function openAddVocabModal(pIdx) {
+      vocabModalTitle.textContent = 'Thêm ghi chú';
+      vocabPhraseIndex.value = String(pIdx);
+      vocabItemIndex.value = '-1';
+      inputVocabHanzi.value = '';
+      inputVocabPinyin.value = '';
+      inputVocabViet.value = '';
+      btnDeleteVocab.style.display = 'none';
+      vocabModal.classList.add('open');
+      setTimeout(() => inputVocabHanzi.focus(), 80);
+    }
+
+    function openEditVocabModal(pIdx, vIdx) {
+      const phrase = phrases[pIdx];
+      if (!phrase || !phrase.vocab || !phrase.vocab[vIdx]) return;
+      const v = phrase.vocab[vIdx];
+      vocabModalTitle.textContent = 'Sửa ghi chú';
+      vocabPhraseIndex.value = String(pIdx);
+      vocabItemIndex.value = String(vIdx);
+      inputVocabHanzi.value = v.hanzi || '';
+      inputVocabPinyin.value = v.pinyin || '';
+      inputVocabViet.value = v.viet || '';
+      btnDeleteVocab.style.display = 'inline-block';
+      vocabModal.classList.add('open');
+      setTimeout(() => inputVocabHanzi.focus(), 80);
+    }
+
+    vocabForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pIdx = parseInt(vocabPhraseIndex.value, 10);
+      const vIdx = parseInt(vocabItemIndex.value, 10);
+      const hanzi = inputVocabHanzi.value.trim();
+      const pinyin = inputVocabPinyin.value.trim();
+      const viet = inputVocabViet.value.trim();
+      if (pIdx < 0 || pIdx >= phrases.length || !hanzi || !pinyin || !viet) return;
+
+      if (!confirm('Xác nhận lưu ghi chú này?')) return;
+
+      if (!Array.isArray(phrases[pIdx].vocab)) phrases[pIdx].vocab = [];
+      if (vIdx >= 0 && vIdx < phrases[pIdx].vocab.length) {
+        phrases[pIdx].vocab[vIdx] = { hanzi, pinyin, viet };
+      } else {
+        phrases[pIdx].vocab.push({ hanzi, pinyin, viet });
+      }
+      vocabModal.classList.remove('open');
+      renderList();
+      await saveData(true);
+    });
+
+    btnDeleteVocab.addEventListener('click', async () => {
+      const pIdx = parseInt(vocabPhraseIndex.value, 10);
+      const vIdx = parseInt(vocabItemIndex.value, 10);
+      if (pIdx >= 0 && pIdx < phrases.length && Array.isArray(phrases[pIdx].vocab) && vIdx >= 0 && vIdx < phrases[pIdx].vocab.length) {
+        const v = phrases[pIdx].vocab[vIdx];
+        if (!confirm(`Xác nhận xoá ghi chú "${v.hanzi}"?`)) return;
+        phrases[pIdx].vocab.splice(vIdx, 1);
+        vocabModal.classList.remove('open');
+        renderList();
+        await saveData(true);
+      }
+    });
+
+    // Luyện tập phát âm
     function renderPracticeHanzi(targetText, matchedFlags = []) {
       const chars = Array.from(targetText || '');
       practiceHanziBox.innerHTML = '';
@@ -1315,12 +2133,11 @@
     }
 
     function openPracticeModal(idx) {
-      clearKaraokeHighlight();
+      stopListenLoop(false);
       stopRecognition();
       const item = phrases[idx];
       if (!item) return;
       currentPracticeIdx = idx;
-      lastMatchedFlags = [];
       renderPracticeHanzi(item.hanzi, []);
       practicePinyin.textContent = item.pinyin || '';
       practicePercent.textContent = 'Đạt: 0%';
@@ -1336,55 +2153,38 @@
       btnRecordPractice.classList.remove('recording');
       recordBtnText.textContent = 'Bắt đầu đọc';
       if (recognition) {
-        try {
-          recognition.stop();
-        } catch (e) {}
+        try { recognition.stop(); } catch (e) {}
         recognition = null;
       }
-    }
-
-    function closePracticeModal() {
-      stopRecognition();
-      clearKaraokeHighlight();
-      window.speechSynthesis.cancel();
-      practiceModal.classList.remove('open');
     }
 
     function scorePronunciation(targetText, spokenText) {
       const chars = Array.from(targetText || '');
       const hanziIndices = [];
-      chars.forEach((ch, i) => {
-        if (isHanziChar(ch)) hanziIndices.push(i);
-      });
-
+      chars.forEach((ch, i) => { if (isHanziChar(ch)) hanziIndices.push(i); });
       const spokenHanzi = Array.from(spokenText || '').filter(isHanziChar);
       const pool = [...spokenHanzi];
-
       const flags = chars.map(() => false);
       let matchedCount = 0;
 
       hanziIndices.forEach((idx) => {
-        const targetCh = chars[idx];
-        const posInPool = pool.indexOf(targetCh);
-        if (posInPool !== -1) {
+        const pos = pool.indexOf(chars[idx]);
+        if (pos !== -1) {
           flags[idx] = true;
-          matchedCount += 1;
-          pool.splice(posInPool, 1);
+          matchedCount++;
+          pool.splice(pos, 1);
         }
       });
 
       const totalHanzi = hanziIndices.length || 1;
       const ratio = matchedCount / totalHanzi;
-      const percent = Math.round(ratio * 100);
       const passedOver50 = ratio > 0.5;
-      const displayFlags = passedOver50 ? flags : chars.map(() => false);
-
       return {
-        percent,
+        percent: Math.round(ratio * 100),
         matchedCount,
         totalHanzi: hanziIndices.length,
         passedOver50,
-        displayFlags
+        displayFlags: passedOver50 ? flags : chars.map(() => false)
       };
     }
 
@@ -1396,14 +2196,11 @@
       }
       const item = phrases[currentPracticeIdx];
       if (!item) return;
-
-      clearKaraokeHighlight();
-      window.speechSynthesis.cancel();
+      stopListenLoop(false);
       recognition = new SpeechRec();
       recognition.lang = 'zh-CN';
       recognition.interimResults = false;
       recognition.maxAlternatives = 1;
-
       isRecording = true;
       btnRecordPractice.classList.add('recording');
       recordBtnText.textContent = 'Đang nghe... (bấm dừng)';
@@ -1411,207 +2208,61 @@
       recognition.onresult = (event) => {
         const transcript = (event.results[0] && event.results[0][0] && event.results[0][0].transcript) || '';
         practiceRecognized.textContent = `Nhận diện: ${transcript || '(không rõ)'}`;
-
-        const result = scorePronunciation(item.hanzi, transcript);
-        lastMatchedFlags = result.displayFlags;
-        renderPracticeHanzi(item.hanzi, result.displayFlags);
-
-        practicePercent.textContent = `Đạt: ${result.percent}%`;
-        practiceDetail.textContent = `Khớp ${result.matchedCount}/${result.totalHanzi} chữ Hán`;
-
-        if (result.passedOver50) {
-          practiceBadge.textContent = 'ĐẠT (>50%)';
-          practiceBadge.style.color = '#2e7d32';
-        } else {
-          practiceBadge.textContent = 'CHƯA ĐẠT';
-          practiceBadge.style.color = '#c62828';
-        }
+        const res = scorePronunciation(item.hanzi, transcript);
+        renderPracticeHanzi(item.hanzi, res.displayFlags);
+        practicePercent.textContent = `Đạt: ${res.percent}%`;
+        practiceDetail.textContent = `Khớp ${res.matchedCount}/${res.totalHanzi} chữ Hán`;
+        practiceBadge.textContent = res.passedOver50 ? 'ĐẠT (>50%)' : 'CHƯA ĐẠT';
+        practiceBadge.style.color = res.passedOver50 ? '#2e7d32' : '#c62828';
       };
 
-      recognition.onerror = (event) => {
-        showToast('Lỗi nhận diện: ' + (event.error || 'micro'));
-        stopRecognition();
-      };
-
-      recognition.onend = () => {
-        stopRecognition();
-      };
-
-      try {
-        recognition.start();
-      } catch (e) {
-        showToast('Không thể bật micro');
-        stopRecognition();
-      }
+      recognition.onerror = () => stopRecognition();
+      recognition.onend = () => stopRecognition();
+      try { recognition.start(); } catch (e) { stopRecognition(); }
     }
 
-    btnRecordPractice.addEventListener('click', () => {
-      if (isRecording) {
-        stopRecognition();
-      } else {
-        startRecognition();
-      }
-    });
-
+    btnRecordPractice.addEventListener('click', () => isRecording ? stopRecognition() : startRecognition());
     btnListenSample.addEventListener('click', () => {
       const item = phrases[currentPracticeIdx];
-      if (item && item.hanzi) speakChinese(item.hanzi, 0.75);
+      if (item && item.hanzi) speakChinese(item.hanzi, SPEECH_RATE);
     });
 
-    // Thêm / Sửa / Xoá mẫu câu
-    function openAddModal() {
-      formModalTitle.textContent = 'Thêm mẫu câu mới';
-      editIndexInput.value = '-1';
-      inputHanzi.value = '';
-      inputPinyin.value = '';
-      inputViet.value = '';
-      formModal.classList.add('open');
-      setTimeout(() => inputHanzi.focus(), 100);
-    }
-
-    function openEditModal(idx) {
-      const item = phrases[idx];
-      if (!item) return;
-      formModalTitle.textContent = 'Sửa mẫu câu';
-      editIndexInput.value = String(idx);
-      inputHanzi.value = item.hanzi;
-      inputPinyin.value = item.pinyin;
-      inputViet.value = item.viet;
-      formModal.classList.add('open');
-      setTimeout(() => inputHanzi.focus(), 100);
-    }
-
-    function closeFormModal() {
-      formModal.classList.remove('open');
-    }
-
-    async function deletePhrase(idx) {
-      const item = phrases[idx];
-      if (!item) return;
-      if (confirm(`Xoá mẫu câu này?\n${item.hanzi}\n${item.viet}`)) {
-        phrases.splice(idx, 1);
-        renderList();
-        await saveData(true);
-      }
-    }
-
-    phraseForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const hanzi = inputHanzi.value.trim();
-      const pinyin = inputPinyin.value.trim();
-      const viet = inputViet.value.trim();
-      if (!hanzi || !pinyin || !viet) return;
-
-      const idx = parseInt(editIndexInput.value, 10);
-      if (idx >= 0 && idx < phrases.length) {
-        phrases[idx] = {
-          hanzi,
-          pinyin,
-          viet,
-          vocab: Array.isArray(phrases[idx].vocab) ? phrases[idx].vocab : []
-        };
-      } else {
-        phrases.unshift({ hanzi, pinyin, viet, vocab: [] });
-      }
-      closeFormModal();
-      renderList();
-      await saveData(true);
+    // Events
+    btnListenLoop.addEventListener('click', () => {
+      if (isListeningLoop) stopListenLoop(true);
+      else startListenLoop();
     });
+    btnStopListenBanner.addEventListener('click', () => stopListenLoop(true));
 
-    // Thêm / Sửa / Xoá từ vựng
-    function openAddVocabModal(pIdx) {
-      vocabModalTitle.textContent = 'Thêm ghi chú';
-      vocabPhraseIndex.value = String(pIdx);
-      vocabItemIndex.value = '-1';
-      inputVocabHanzi.value = '';
-      inputVocabPinyin.value = '';
-      inputVocabViet.value = '';
-      btnDeleteVocab.style.display = 'none';
-      vocabModal.classList.add('open');
-      setTimeout(() => inputVocabHanzi.focus(), 100);
-    }
-
-    function openEditVocabModal(pIdx, vIdx) {
-      const phrase = phrases[pIdx];
-      if (!phrase || !phrase.vocab || !phrase.vocab[vIdx]) return;
-      const v = phrase.vocab[vIdx];
-      vocabModalTitle.textContent = 'Sửa ghi chú';
-      vocabPhraseIndex.value = String(pIdx);
-      vocabItemIndex.value = String(vIdx);
-      inputVocabHanzi.value = v.hanzi || '';
-      inputVocabPinyin.value = v.pinyin || '';
-      inputVocabViet.value = v.viet || '';
-      btnDeleteVocab.style.display = 'inline-block';
-      vocabModal.classList.add('open');
-      setTimeout(() => inputVocabHanzi.focus(), 100);
-    }
-
-    function closeVocabModal() {
-      vocabModal.classList.remove('open');
-    }
-
-    vocabForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pIdx = parseInt(vocabPhraseIndex.value, 10);
-      const vIdx = parseInt(vocabItemIndex.value, 10);
-      const hanzi = inputVocabHanzi.value.trim();
-      const pinyin = inputVocabPinyin.value.trim();
-      const viet = inputVocabViet.value.trim();
-      if (pIdx < 0 || pIdx >= phrases.length || !hanzi || !pinyin || !viet) return;
-
-      if (!Array.isArray(phrases[pIdx].vocab)) {
-        phrases[pIdx].vocab = [];
-      }
-      if (vIdx >= 0 && vIdx < phrases[pIdx].vocab.length) {
-        phrases[pIdx].vocab[vIdx] = { hanzi, pinyin, viet };
-      } else {
-        phrases[pIdx].vocab.push({ hanzi, pinyin, viet });
-      }
-      closeVocabModal();
-      renderList();
-      await saveData(true);
+    btnOpenGroups.addEventListener('click', () => {
+      renderGroupList();
+      groupModal.classList.add('open');
     });
+    document.getElementById('btnCloseGroupModal').addEventListener('click', () => groupModal.classList.remove('open'));
+    groupModal.addEventListener('click', (e) => { if (e.target === groupModal) groupModal.classList.remove('open'); });
 
-    btnDeleteVocab.addEventListener('click', async () => {
-      const pIdx = parseInt(vocabPhraseIndex.value, 10);
-      const vIdx = parseInt(vocabItemIndex.value, 10);
-      if (pIdx >= 0 && pIdx < phrases.length && Array.isArray(phrases[pIdx].vocab) && vIdx >= 0 && vIdx < phrases[pIdx].vocab.length) {
-        const v = phrases[pIdx].vocab[vIdx];
-        if (confirm(`Xoá từ vựng "${v.hanzi}"?`)) {
-          phrases[pIdx].vocab.splice(vIdx, 1);
-          closeVocabModal();
-          renderList();
-          await saveData(true);
-        }
-      }
-    });
+    document.getElementById('btnOpenAddGroup').addEventListener('click', openAddGroupModal);
+    document.getElementById('btnCloseGroupForm').addEventListener('click', () => groupFormModal.classList.remove('open'));
+    document.getElementById('btnCancelGroupForm').addEventListener('click', () => groupFormModal.classList.remove('open'));
 
-    // Tìm kiếm
-    searchInput.addEventListener('input', renderList);
-    btnClearSearch.addEventListener('click', () => {
-      searchInput.value = '';
-      renderList();
-      searchInput.focus();
-    });
-
-    // Đóng/mở modal
     document.getElementById('btnOpenAdd').addEventListener('click', openAddModal);
-    document.getElementById('btnCloseForm').addEventListener('click', closeFormModal);
-    document.getElementById('btnCancelForm').addEventListener('click', closeFormModal);
-    formModal.addEventListener('click', (e) => { if (e.target === formModal) closeFormModal(); });
+    document.getElementById('btnCloseForm').addEventListener('click', () => formModal.classList.remove('open'));
+    document.getElementById('btnCancelForm').addEventListener('click', () => formModal.classList.remove('open'));
 
-    document.getElementById('btnCloseVocab').addEventListener('click', closeVocabModal);
-    document.getElementById('btnCancelVocab').addEventListener('click', closeVocabModal);
-    vocabModal.addEventListener('click', (e) => { if (e.target === vocabModal) closeVocabModal(); });
+    document.getElementById('btnCloseVocab').addEventListener('click', () => vocabModal.classList.remove('open'));
+    document.getElementById('btnCancelVocab').addEventListener('click', () => vocabModal.classList.remove('open'));
 
-    document.getElementById('btnClosePractice').addEventListener('click', closePracticeModal);
-    practiceModal.addEventListener('click', (e) => { if (e.target === practiceModal) closePracticeModal(); });
+    document.getElementById('btnClosePractice').addEventListener('click', () => {
+      stopRecognition();
+      clearKaraokeHighlight();
+      practiceModal.classList.remove('open');
+    });
 
-    document.getElementById('btnOpenFile').addEventListener('click', () => fileModal.classList.add('open'));
     document.getElementById('btnCloseFile').addEventListener('click', () => fileModal.classList.remove('open'));
-    fileModal.addEventListener('click', (e) => { if (e.target === fileModal) fileModal.classList.remove('open'); });
 
-    // Gắn file mau_cau_data.json
+    searchInput.addEventListener('input', renderList);
+    btnClearSearch.addEventListener('click', () => { searchInput.value = ''; renderList(); });
+
     document.getElementById('btnLinkFile').addEventListener('click', async () => {
       if (!('showSaveFilePicker' in window)) {
         showToast('Trình duyệt chưa hỗ trợ gắn file trực tiếp');
@@ -1625,16 +2276,11 @@
         updateFileStatus();
         await saveData(true);
         fileModal.classList.remove('open');
-      } catch (err) {
-        if (err.name !== 'AbortError') {
-          showToast('Không thể gắn file');
-        }
-      }
+      } catch (err) {}
     });
 
-    // Tải xuống mau_cau_data.json
     document.getElementById('btnExportJson').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(phrases, null, 2)], { type: 'application/json;charset=utf-8' });
+      const blob = new Blob([serializePayload()], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1647,28 +2293,37 @@
       fileModal.classList.remove('open');
     });
 
-    // Nhập file JSON
-    document.getElementById('btnImportJson').addEventListener('click', () => {
-      hiddenFileInput.click();
-    });
-
+    document.getElementById('btnImportJson').addEventListener('click', () => hiddenFileInput.click());
     hiddenFileInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       try {
         const text = await file.text();
         const data = JSON.parse(text);
+        let importedPhrases = [];
+        let importedGroups = [DEFAULT_GROUP];
+
         if (Array.isArray(data)) {
-          phrases = data
-            .filter(x => x && (x.hanzi || x.pinyin || x.viet))
-            .map(normalizePhrase);
-          renderList();
-          await saveData(false);
-          showToast(`Đã nhập ${phrases.length} mẫu câu`);
-          fileModal.classList.remove('open');
+          importedPhrases = data.filter(x => x && (x.hanzi || x.pinyin || x.viet)).map(normalizePhrase);
+        } else if (data && Array.isArray(data.phrases)) {
+          importedPhrases = data.phrases.filter(x => x && (x.hanzi || x.pinyin || x.viet)).map(normalizePhrase);
+          if (Array.isArray(data.groups)) importedGroups = data.groups.filter(Boolean);
         } else {
-          showToast('File JSON không đúng định dạng mảng');
+          showToast('File JSON không đúng định dạng');
+          return;
         }
+
+        if (!confirm(`Xác nhận nhập ${importedPhrases.length} mẫu câu từ file JSON (mẫu câu không có nhóm sẽ vào "${DEFAULT_GROUP}")?`)) {
+          return;
+        }
+
+        phrases = importedPhrases;
+        groups = Array.from(new Set([DEFAULT_GROUP, ...importedGroups, ...phrases.map(p => p.group)]));
+        currentGroup = DEFAULT_GROUP;
+        ensureGroupsIntegrity();
+        renderList();
+        await saveData(true);
+        fileModal.classList.remove('open');
       } catch (err) {
         showToast('Không đọc được file JSON');
       } finally {
@@ -1676,9 +2331,7 @@
       }
     });
 
-    loadData();
-    updateFileStatus();
-    renderList();
+    initAutoStorage();
   </script>
 </body>
 </html>
