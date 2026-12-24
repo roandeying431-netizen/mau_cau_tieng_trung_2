@@ -875,7 +875,7 @@
       <span id="countLabel">0 mẫu câu</span>
       <span class="status-badge">
         <span class="dot" id="fileDot"></span>
-        <span id="fileStatusText">Tự lưu bộ nhớ máy</span>
+        <span id="fileStatusText">Đang mở mau_cau/mau_cau_data.json...</span>
       </span>
     </div>
   </header>
@@ -1039,6 +1039,7 @@
     const LEGACY_STORAGE_KEY = 'mau_cau_data_v1';
     const DEFAULT_GROUP = 'không xác định';
     const SPEECH_RATE = 0.75;
+    const DATA_FOLDER_NAME = 'mau_cau';
     const DATA_FILE_NAME = 'mau_cau_data.json';
     const IDB_NAME = 'mau_cau_fs_db';
     const IDB_STORE = 'handles';
@@ -1557,8 +1558,8 @@
         await saveDirHandle(dir);
 
         let targetDir = dir;
-        if (dir.name !== 'mau_cau') {
-          targetDir = await dir.getDirectoryHandle('mau_cau', { create: true });
+        if (dir.name !== DATA_FOLDER_NAME) {
+          targetDir = await dir.getDirectoryHandle(DATA_FOLDER_NAME, { create: true });
         }
         localDataFileHandle = await targetDir.getFileHandle(DATA_FILE_NAME, { create: true });
         const file = await localDataFileHandle.getFile();
@@ -1585,46 +1586,16 @@
     }
 
     async function initAutoStorage() {
-      // 1. Thu doc ./mau_cau_data.json cung thu muc tren GitHub Pages / web server
-      try {
-        const res = await fetch('./' + DATA_FILE_NAME, { cache: 'no-store' });
-        if (res.ok) {
-          const text = await res.text();
-          if (text && text.trim()) {
-            const parsed = JSON.parse(text);
-            const ok = await applyParsedData(parsed);
-            if (ok) {
-              localStorage.setItem(STORAGE_KEY, serializePayload());
-              updateFileStatus('GitHub/Web: ' + DATA_FILE_NAME + ' (chỉ đọc)', false);
-              showToast('load thành công');
-              renderList();
-              return;
-            }
-          } else {
-            phrases = [];
-            groups = [DEFAULT_GROUP];
-            currentGroup = DEFAULT_GROUP;
-            ensureGroupsIntegrity();
-            updateFileStatus('GitHub/Web: file trắng', false);
-            showToast('load thành công');
-            renderList();
-            return;
-          }
-        }
-      } catch (e) {
-        // Fallback sang thu muc may mau_cau
-      }
-
-      // 2. Fallback: thu truy cap thu muc mau_cau tren may qua IndexedDB handle
+      // Đọc/ghi trực tiếp từ thư mục mau_cau/mau_cau_data.json trên máy (lưu handle trong IndexedDB)
       const okLocal = await ensureLocalMauCauFolderAndFile(false);
       if (okLocal) {
         renderList();
         return;
       }
 
-      // 3. Neu chua co quyen thu muc may, load tu localStorage + goi y cap quyen 1 lan
+      // Nếu chưa gắn hoặc chưa được cấp lại quyền, tạm nạp localStorage và gợi ý bấm chọn thư mục mau_cau
       loadData();
-      updateFileStatus('Chưa gắn thư mục mau_cau (bấm trạng thái để chọn)', false);
+      updateFileStatus(`Chưa gắn ${DATA_FOLDER_NAME}/${DATA_FILE_NAME} (bấm để chọn)`, false);
       renderList();
     }
 
@@ -1661,7 +1632,7 @@
           return;
         }
       }
-      if (showMsg) showToast('Đã lưu bộ nhớ máy (GitHub Pages không ghi trực tiếp được)');
+      if (showMsg) showToast('Đã lưu bộ nhớ máy (bấm trạng thái để gắn thư mục mau_cau)');
     }
 
     function loadData() {
