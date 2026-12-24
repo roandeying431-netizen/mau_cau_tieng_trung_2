@@ -1338,81 +1338,105 @@
       btnListenLoop.classList.add('active');
       listenBanner.classList.add('show');
 
-      for (let i = 0; i < items.length; i++) {
-        if (myToken !== listenAbortToken) break;
-        const { item, idx } = items[i];
-        const cardEl = listContainer.querySelector(`.card[data-phrase-idx="${idx}"]`);
-        const hanziRowEl = cardEl ? cardEl.querySelector('.hanzi-row') : null;
-        const vietRowEl = cardEl ? cardEl.querySelector('.viet-row') : null;
+      let cycle = 0;
+      while (isListeningLoop && myToken === listenAbortToken) {
+        cycle++;
+        const orderedItems = [...getFilteredPhrases()].sort(
+          (a, b) => (Number(a.item.listenCount) || 0) - (Number(b.item.listenCount) || 0)
+        );
+        if (orderedItems.length === 0) break;
 
-        if (cardEl) {
-          cardEl.classList.add('listening-active');
-          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        // 5 lần nghe mẫu câu: 2 Trung - 1 Việt - 2 Trung, cách nhau 1s
-        const seq = [
-          { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 1/5' },
-          { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 2/5' },
-          { text: item.viet,  lang: 'vi-VN', useHanzi: false, useViet: true, label: 'Việt 3/5' },
-          { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 4/5' },
-          { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 5/5' }
-        ];
-
-        for (let s = 0; s < seq.length; s++) {
+        for (let i = 0; i < orderedItems.length; i++) {
           if (myToken !== listenAbortToken) break;
-          const step = seq[s];
-          listenStatusText.textContent = `Câu ${i + 1}/${items.length} · ${step.label} (0.75x)`;
-          await speakTextPromise(
-            step.text,
-            step.lang,
-            SPEECH_RATE,
-            step.useHanzi ? hanziRowEl : null,
-            step.useViet ? vietRowEl : null,
-            myToken
-          );
-          if (s < seq.length - 1) {
-            const ok = await sleep(1000, myToken);
-            if (!ok) break;
+          const { item, idx } = orderedItems[i];
+          const cardEl = listContainer.querySelector(`.card[data-phrase-idx="${idx}"]`);
+          const hanziRowEl = cardEl ? cardEl.querySelector('.hanzi-row') : null;
+          const vietRowEl = cardEl ? cardEl.querySelector('.viet-row') : null;
+
+          if (cardEl) {
+            cardEl.classList.add('listening-active');
+            const topBar = document.querySelector('.top-bar');
+            const headerH = topBar ? topBar.getBoundingClientRect().height : 0;
+            const visibleH = Math.max(200, window.innerHeight - headerH);
+            const rect = cardEl.getBoundingClientRect();
+            const cardCenter = rect.top + rect.height / 2;
+            const desiredCenter = headerH + visibleH / 2;
+            const deltaY = cardCenter - desiredCenter;
+            window.scrollTo({
+              top: Math.max(0, window.scrollY + deltaY),
+              behavior: 'smooth'
+            });
           }
-        }
 
-        if (myToken !== listenAbortToken) break;
+          // 5 lần nghe mẫu câu: 2 Trung - 1 Việt - 2 Trung, cách nhau 1s
+          const seq = [
+            { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 1/5' },
+            { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 2/5' },
+            { text: item.viet,  lang: 'vi-VN', useHanzi: false, useViet: true, label: 'Việt 3/5' },
+            { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 4/5' },
+            { text: item.hanzi, lang: 'zh-CN', useHanzi: true, useViet: false, label: 'Trung 5/5' }
+          ];
 
-        // Nếu có từ vựng ghi chú: cách 2s đọc từng từ (1 Trung, 1 Việt)
-        if (Array.isArray(item.vocab) && item.vocab.length > 0) {
-          const okVocabGap = await sleep(2000, myToken);
-          if (!okVocabGap) break;
-
-          const vocabEls = cardEl ? Array.from(cardEl.querySelectorAll('.vocab-item')) : [];
-          for (let v = 0; v < item.vocab.length; v++) {
+          for (let s = 0; s < seq.length; s++) {
             if (myToken !== listenAbortToken) break;
-            const vocabItem = item.vocab[v];
-            const vEl = vocabEls[v] || null;
-            listenStatusText.textContent = `Câu ${i + 1}/${items.length} · Ghi chú ${v + 1}/${item.vocab.length} (Trung)`;
-            await speakTextPromise(vocabItem.hanzi, 'zh-CN', SPEECH_RATE, null, vEl, myToken);
-            const okMid = await sleep(1000, myToken);
-            if (!okMid) break;
-
-            listenStatusText.textContent = `Câu ${i + 1}/${items.length} · Ghi chú ${v + 1}/${item.vocab.length} (Việt)`;
-            await speakTextPromise(vocabItem.viet, 'vi-VN', SPEECH_RATE, null, vEl, myToken);
-            if (v < item.vocab.length - 1) {
-              const okNextV = await sleep(1000, myToken);
-              if (!okNextV) break;
+            const step = seq[s];
+            listenStatusText.textContent = `Vòng ${cycle} · Câu ${i + 1}/${orderedItems.length} · ${step.label} (0.75x)`;
+            await speakTextPromise(
+              step.text,
+              step.lang,
+              SPEECH_RATE,
+              step.useHanzi ? hanziRowEl : null,
+              step.useViet ? vietRowEl : null,
+              myToken
+            );
+            if (s < seq.length - 1) {
+              const ok = await sleep(1000, myToken);
+              if (!ok) break;
             }
           }
+
+          if (myToken !== listenAbortToken) break;
+
+          // Nếu có từ vựng ghi chú: cách 2s đọc từng từ (1 Trung, 1 Việt)
+          if (Array.isArray(item.vocab) && item.vocab.length > 0) {
+            const okVocabGap = await sleep(2000, myToken);
+            if (!okVocabGap) break;
+
+            const vocabEls = cardEl ? Array.from(cardEl.querySelectorAll('.vocab-item')) : [];
+            for (let v = 0; v < item.vocab.length; v++) {
+              if (myToken !== listenAbortToken) break;
+              const vocabItem = item.vocab[v];
+              const vEl = vocabEls[v] || null;
+              listenStatusText.textContent = `Vòng ${cycle} · Câu ${i + 1}/${orderedItems.length} · Ghi chú ${v + 1}/${item.vocab.length} (Trung)`;
+              await speakTextPromise(vocabItem.hanzi, 'zh-CN', SPEECH_RATE, null, vEl, myToken);
+              const okMid = await sleep(1000, myToken);
+              if (!okMid) break;
+
+              listenStatusText.textContent = `Vòng ${cycle} · Câu ${i + 1}/${orderedItems.length} · Ghi chú ${v + 1}/${item.vocab.length} (Việt)`;
+              await speakTextPromise(vocabItem.viet, 'vi-VN', SPEECH_RATE, null, vEl, myToken);
+              if (v < item.vocab.length - 1) {
+                const okNextV = await sleep(1000, myToken);
+                if (!okNextV) break;
+              }
+            }
+          }
+
+          if (myToken === listenAbortToken) {
+            await incrementListenCount(idx, 1);
+          }
+          if (cardEl) cardEl.classList.remove('listening-active');
+
+          if (i < orderedItems.length - 1) {
+            listenStatusText.textContent = `Nghỉ 2s trước câu ${i + 2}/${orderedItems.length}...`;
+            const okGap = await sleep(2000, myToken);
+            if (!okGap) break;
+          }
         }
 
-        if (myToken === listenAbortToken) {
-          await incrementListenCount(idx, 1);
-        }
-        if (cardEl) cardEl.classList.remove('listening-active');
-
-        if (i < items.length - 1) {
-          listenStatusText.textContent = `Nghỉ 2s trước câu ${i + 2}/${items.length}...`;
-          const okGap = await sleep(2000, myToken);
-          if (!okGap) break;
-        }
+        if (myToken !== listenAbortToken) break;
+        listenStatusText.textContent = `Hết vòng ${cycle}, nghỉ 2s rồi lặp lại từ đầu...`;
+        const okCycleGap = await sleep(2000, myToken);
+        if (!okCycleGap) break;
       }
 
       stopListenLoop(false);
