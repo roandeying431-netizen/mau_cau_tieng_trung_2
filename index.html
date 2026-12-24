@@ -297,7 +297,9 @@
       background: #f0fdf4;
     }
 
-    .card.listening-active {
+    .card.listening-active,
+    .card.speaking-card {
+      background: #e2e8f0;
       border-color: #0f766e;
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
     }
@@ -449,7 +451,7 @@
 
     .vocab-item.speaking-vocab {
       border-color: #0f766e;
-      background: #f0fdfa;
+      background: #e2e8f0;
     }
 
     .vocab-hanzi-btn {
@@ -930,10 +932,6 @@
       <form id="phraseForm">
         <input type="hidden" id="editIndex" value="-1" />
         <div class="form-group">
-          <label for="selectPhraseGroup">Nhóm</label>
-          <select id="selectPhraseGroup" class="form-control"></select>
-        </div>
-        <div class="form-group">
           <label class="label-hanzi" for="inputHanzi">1. Tiếng Hán</label>
           <input type="text" id="inputHanzi" class="form-control input-hanzi" placeholder="VD: 请出示护照。" required />
         </div>
@@ -1194,6 +1192,7 @@
       document.querySelectorAll('.viet-row.speaking-viet').forEach(el => el.classList.remove('speaking-viet'));
       document.querySelectorAll('.vocab-item.speaking-vocab').forEach(el => el.classList.remove('speaking-vocab'));
       document.querySelectorAll('.card.listening-active').forEach(el => el.classList.remove('listening-active'));
+      document.querySelectorAll('.card.speaking-card').forEach(el => el.classList.remove('speaking-card'));
     }
 
     function speakTextPromise(text, lang = 'zh-CN', rate = SPEECH_RATE, hanziRowEl = null, extraEl = null, token = null) {
@@ -1295,9 +1294,10 @@
       await saveData(false);
     }
 
-    function speakChinese(text, rate = SPEECH_RATE, hanziRowEl = null) {
+    function speakChinese(text, rate = SPEECH_RATE, hanziRowEl = null, cardEl = null, vocabEl = null) {
       stopListenLoop(false);
-      speakTextPromise(text, 'zh-CN', rate, hanziRowEl, null, null);
+      if (cardEl) cardEl.classList.add('speaking-card');
+      speakTextPromise(text, 'zh-CN', rate, hanziRowEl, vocabEl, null);
     }
 
     function sleep(ms, token) {
@@ -1322,7 +1322,9 @@
     }
 
     async function startListenLoop() {
-      const items = getFilteredPhrases();
+      const items = [...getFilteredPhrases()].sort(
+        (a, b) => (Number(a.item.listenCount) || 0) - (Number(b.item.listenCount) || 0)
+      );
       if (items.length === 0) {
         showToast('Không có mẫu câu nào để luyện nghe');
         return;
@@ -1781,7 +1783,7 @@
           sp.textContent = ch;
           hanziRow.appendChild(sp);
         });
-        speakLineBtn.addEventListener('click', () => speakChinese(item.hanzi, SPEECH_RATE, hanziRow));
+        speakLineBtn.addEventListener('click', () => speakChinese(item.hanzi, SPEECH_RATE, hanziRow, card, null));
 
         const pinyinRow = document.createElement('div');
         pinyinRow.className = 'pinyin-row';
@@ -1809,7 +1811,7 @@
             vHanziBtn.type = 'button';
             vHanziBtn.className = 'vocab-hanzi-btn';
             vHanziBtn.textContent = v.hanzi || '';
-            vHanziBtn.addEventListener('click', () => speakChinese(v.hanzi || '', SPEECH_RATE));
+            vHanziBtn.addEventListener('click', () => speakChinese(v.hanzi || '', SPEECH_RATE, null, card, vRow));
 
             const vPinyin = document.createElement('div');
             vPinyin.className = 'vocab-pinyin';
@@ -1948,22 +1950,9 @@
     }
 
     // Form mẫu câu
-    function populateGroupSelect(selectedGrp) {
-      ensureGroupsIntegrity();
-      selectPhraseGroup.innerHTML = '';
-      groups.forEach((grp) => {
-        const opt = document.createElement('option');
-        opt.value = grp;
-        opt.textContent = grp;
-        if (grp === selectedGrp) opt.selected = true;
-        selectPhraseGroup.appendChild(opt);
-      });
-    }
-
     function openAddModal() {
       formModalTitle.textContent = 'Thêm mẫu câu mới';
       editIndexInput.value = '-1';
-      populateGroupSelect(currentGroup);
       inputHanzi.value = '';
       inputPinyin.value = '';
       inputViet.value = '';
@@ -1976,7 +1965,6 @@
       if (!item) return;
       formModalTitle.textContent = 'Sửa mẫu câu';
       editIndexInput.value = String(idx);
-      populateGroupSelect(item.group || DEFAULT_GROUP);
       inputHanzi.value = item.hanzi;
       inputPinyin.value = item.pinyin;
       inputViet.value = item.viet;
@@ -1986,7 +1974,7 @@
 
     phraseForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const grp = selectPhraseGroup.value || DEFAULT_GROUP;
+      const grp = currentGroup || DEFAULT_GROUP;
       const hanzi = inputHanzi.value.trim();
       const pinyin = inputPinyin.value.trim();
       const viet = inputViet.value.trim();
